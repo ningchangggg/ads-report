@@ -1,0 +1,1221 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>12/18–12/24 受眾素材分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: 代理商週報式長頁——摘要數字 → 結論 → 受眾（圖表＋設定表）→ 素材（貼文圖卡片牆） */
+:root{
+  --bg:#f5f6f8; --paper:#ffffff; --ink:#18212e; --ink2:#4a5566; --line:#dde2ea; --soft:#eef1f5;
+  --accent:#1f5f8b; --good:#1f8a57; --mid:#b7791f; --bad:#c53b3b; --na:#8a94a3;
+  --good-bg:#e3f4ea; --mid-bg:#fbf1dd; --bad-bg:#fbe5e3; --na-bg:#eef0f3;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f141b; --paper:#161d27; --ink:#e7ecf2; --ink2:#a3aebd; --line:#2a3443; --soft:#1d2633;
+  --accent:#6fb0dc; --good:#4cc38a; --mid:#e0a64a; --bad:#ef6d6d; --na:#7d8796;
+  --good-bg:#16352a; --mid-bg:#3a2f18; --bad-bg:#3d1f22; --na-bg:#232c38; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f141b; --paper:#161d27; --ink:#e7ecf2; --ink2:#a3aebd; --line:#2a3443; --soft:#1d2633;
+  --accent:#6fb0dc; --good:#4cc38a; --mid:#e0a64a; --bad:#ef6d6d; --na:#7d8796;
+  --good-bg:#16352a; --mid-bg:#3a2f18; --bad-bg:#3d1f22; --na-bg:#232c38; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+header .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+h1{font-size:clamp(26px,4vw,38px);font-weight:900;margin:6px 0 4px;text-wrap:balance;letter-spacing:.01em}
+h2{font-size:22px;font-weight:900;margin:0;text-wrap:balance}
+h3{font-size:15px;font-weight:700;margin:0 0 12px;color:var(--ink2)}
+.src{color:var(--ink2);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.kpi{background:var(--paper);padding:16px 18px}
+.kpi .l{font-size:12px;color:var(--ink2)}
+.kpi .v{font-family:var(--mono);font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
+.kpi .s{font-size:12px;color:var(--ink2)}
+.find{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+.find ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:10px}
+.find li{max-width:78ch}
+.find b{color:var(--ink)}
+.adv-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.adv{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--na);border-radius:10px;padding:14px 16px;min-width:0}
+.adv.none{border-left-color:var(--bad)}.adv.down{border-left-color:var(--mid)}.adv.slight{border-left-color:#C9A227}.adv.ok{border-left-color:var(--good)}
+.adv .h{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-weight:700}
+.adv .h span{font-family:var(--mono);font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px}
+.adv.none .h span{background:var(--bad-bg);color:var(--bad)}.adv.down .h span{background:var(--mid-bg);color:var(--mid)}.adv.slight .h span{background:#FBF3D5;color:#8A6D00}.adv.ok .h span{background:var(--good-bg);color:var(--good)}
+.adv .m{font-size:13px;color:var(--ink2);margin-top:4px;font-variant-numeric:tabular-nums}
+.adv ul{margin:8px 0 0;padding-left:1.1em;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.adv li{word-break:break-word}
+.adv .tip{margin-top:8px;font-size:13px;font-weight:700}
+details.txt{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:0 16px}
+details.txt summary{cursor:pointer;font-weight:700;padding:12px 0;display:flex;justify-content:space-between;gap:8px}
+details.txt summary span{font:12px var(--mono);color:var(--ink2);font-weight:400}
+.tb{white-space:pre-wrap;word-break:break-word;font-size:13.5px;border-top:1px dashed var(--line);padding:10px 0}
+.tb a{color:var(--accent)}
+.sec-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.sec-h .n{font-family:var(--mono);font-size:13px;color:var(--ink2)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.hb{display:grid;grid-template-columns:92px 1fr auto;align-items:center;gap:10px;padding:6px 0}
+.hb-l{font-size:13px}
+.hb-t{height:14px;background:var(--soft);border-radius:3px;overflow:hidden}
+.hb-f{height:100%;border-radius:3px}
+.hb-f.good{background:var(--good)}.hb-f.mid{background:var(--mid)}.hb-f.bad{background:var(--bad)}.hb-f.na{background:var(--na)}
+.hb-v{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.hb-v span{display:block;font-family:var(--sans);font-size:11px;color:var(--ink2)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.tbl{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:920px}
+th{font-size:12px;font-weight:700;color:var(--ink2);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper)}
+th.num,td.num{text-align:right}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.off td{opacity:.62}
+.nm{width:28%}.set{width:40%}
+.an{font-weight:700;font-size:14px;word-break:break-word}
+.sub{font-size:12px;color:var(--ink2);margin-top:4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.set>div{margin-bottom:4px}.set b{font-weight:500;color:var(--ink2);margin-right:4px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.chip{font-size:11.5px;word-break:break-word;padding:2px 8px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.chip.ca{border-color:var(--accent);color:var(--accent)}
+.chip.ex{border-style:dashed;color:var(--ink2)}
+.adv{font-size:11px;padding:1px 6px;border-radius:4px;background:var(--mid-bg);color:var(--mid);margin-left:4px}
+.muted{color:var(--ink2);font-size:12px}
+.flag{margin-top:6px;font-size:12px;color:var(--bad);background:var(--bad-bg);padding:4px 8px;border-radius:6px}
+.st{font-size:11px;font-weight:700;padding:1px 7px;border-radius:4px}
+.st.on{background:var(--good-bg);color:var(--good)}.st.off{background:var(--na-bg);color:var(--na)}
+.tag{font-size:11px;padding:1px 7px;border-radius:4px;border:1px solid var(--line)}
+.r{font-weight:600;padding:1px 6px;border-radius:4px}
+.r.good{background:var(--good-bg);color:var(--good)}.r.mid{background:var(--mid-bg);color:var(--mid)}
+.r.bad{background:var(--bad-bg);color:var(--bad)}.r.na{background:var(--na-bg);color:var(--na)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.cr{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.cr.off{opacity:.7}
+.ph{position:relative;aspect-ratio:1/1;max-width:100%;background:var(--soft)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .st{position:absolute;top:8px;left:8px}
+.ph .r.big{position:absolute;right:8px;bottom:8px;font-family:var(--mono);font-size:13px;padding:3px 8px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pd{font-size:11.5px;color:var(--accent);font-weight:500}
+.tr{font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;align-self:flex-start;background:var(--na-bg);color:var(--na)}
+.tr.up{background:var(--good-bg);color:var(--good)}.tr.down{background:var(--bad-bg);color:var(--bad)}.tr.new{background:var(--mid-bg);color:var(--mid)}
+.ck{font-size:13px;font-weight:700;word-break:break-word;line-height:1.4}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:0}
+dl div{min-width:0}
+dt{font-size:11px;color:var(--ink2)}
+dd{margin:0;font-family:var(--mono);font-size:13.5px;font-variant-numeric:tabular-nums}
+.cf{margin-top:auto;font-size:12px;color:var(--ink2);display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:8px}
+.cf a{color:var(--accent);text-decoration:none;font-weight:500}
+.cf a:hover,.cf a:focus-visible{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.note{font-size:12.5px;color:var(--ink2);max-width:80ch}
+/* 手機版：受眾表改成卡片、長條圖改上下排、KPI 兩欄 */
+@media (max-width:720px){
+  body{font-size:14.5px;padding-block:18px 48px}
+  .wrap{gap:28px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi{padding:12px 14px}.kpi:first-child{grid-column:1/-1}
+  .kpi .v{font-size:clamp(15px,4.5vw,20px)}
+  .find{padding:16px 16px 16px 14px}.find ol{gap:12px}
+  .panel{padding:14px}
+  .hb{grid-template-columns:1fr auto;grid-template-areas:"l v" "t t";gap:4px 10px;padding:8px 0}
+  .hb-l{grid-area:l;font-weight:500}.hb-v{grid-area:v}.hb-t{grid-area:t;height:10px}
+  .hb-v span{display:inline;margin-left:6px}
+  .tbl{background:none;border:0;border-radius:0;overflow:visible}
+  table{min-width:0}
+  thead{display:none}
+  table,tbody,tr,td{display:block}
+  tr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px}
+  tr.off{opacity:.7}tr.off td{opacity:1}
+  td{padding:0;border:0}
+  td.nm,td.set{grid-column:1/-1;width:auto}
+  td.set{background:var(--soft);border-radius:8px;padding:10px 12px}
+  td.num{text-align:left;font-size:14px;white-space:normal}
+  td.num::before{content:attr(data-l);display:block;font-family:var(--sans);font-size:11px;color:var(--ink2)}
+  td.num:nth-child(5){grid-row:span 2;display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--soft);border-radius:8px;padding:8px 4px}
+  td.num:nth-child(5)::before{margin-bottom:4px}
+  td.num:nth-child(5) .r{font-size:24px;padding:4px 10px}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .cb{padding:10px 10px 12px;gap:6px}
+  .ck{font-size:12.5px}
+  dl{grid-template-columns:1fr;gap:4px}
+  dd{font-size:13px}
+  .cf{flex-wrap:wrap;gap:4px 8px}
+  .ph .r.big{font-size:12px;padding:2px 6px}
+}
+@media (max-width:340px){.grid{grid-template-columns:1fr}}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;margin-bottom:-22px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.nav a,.nav select{color:var(--accent);text-decoration:none;font:inherit;font-weight:700;border:1px solid var(--line);border-radius:999px;background:var(--paper);min-height:40px;display:inline-flex;align-items:center}
+.nav .home{padding:0 14px}
+.nav{flex-wrap:wrap}
+.mode{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--paper);padding:3px;gap:2px}
+.nav .mode a{border:0;min-height:34px;padding:0 14px;border-radius:999px;color:var(--ink2)}
+.nav .mode a.on{background:var(--accent);color:#fff}
+.pick{display:flex;align-items:center;gap:6px;flex:1 1 100%;justify-content:center}
+.pick label{flex:1;max-width:260px}.pick select{width:100%;justify-content:center;text-align:center;text-align-last:center}
+.arw{width:40px;justify-content:center;font-size:20px}
+.arw[aria-disabled="true"]{opacity:.3;pointer-events:none}
+.nav select{padding:0 30px 0 14px;appearance:none;-webkit-appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat;font-family:var(--mono)}
+.nav a:focus-visible,.nav select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<nav class="nav" aria-label="日期切換">
+    <a class="home" href="../../">⌂ 回首頁</a>
+    <div class="mode" role="group" aria-label="報告區間"><a id="m-day" href="#">單日</a><a id="m-7d" href="#">7 天</a></div>
+    <div class="pick"><a id="prev" class="arw" href="#" aria-disabled="true" aria-label="前一天">‹</a>
+      <label class="sel"><span class="sr">選擇日期</span><select id="day" aria-label="選擇日期"><option value="2026-12-24">12/18–12/24</option></select></label>
+      <a id="next" class="arw" href="#" aria-disabled="true" aria-label="後一天">›</a></div>
+  </nav>
+<header>
+  <div class="eyebrow">Meta Ads · 中文日曆（暖風煦煦）· 2026/12/18–12/24（7 天）</div>
+  <h1>受眾與素材分析報告</h1>
+  <div class="src">資料：Meta 廣告 API（本機唯讀擷取，2026/12/25）｜期間：12/18–12/24 共 7 天｜購買數與營收依 Meta 歸因設定｜素材圖片取自每支素材花費最高那則廣告的貼文</div>
+</header>
+
+<section class="kpis" aria-label="摘要數字">
+  <div class="kpi"><div class="l">總花費</div><div class="v">NT$1,370,276</div><div class="s">88 個受眾包、126 支素材</div></div>
+  <div class="kpi"><div class="l">購買目標花費</div><div class="v">NT$1,368,293</div><div class="s">其餘為點擊／瀏覽目標</div></div>
+  <div class="kpi"><div class="l">購買營收</div><div class="v">NT$2,265,291</div><div class="s">1713 筆訂單｜官網 Shopify</div></div>
+  <div class="kpi"><div class="l">ROAS</div><div class="v">1.65</div><div class="s">官網營收÷總投放｜FB 歸因 NT$2,107,804｜ROAS 1.54</div></div>
+  <div class="kpi"><div class="l">每次購買成本</div><div class="v">NT$800</div><div class="s">總投放÷官網訂單</div></div>
+</section>
+
+<section class="find" aria-label="重點結論">
+  <h2 style="margin-bottom:12px">重點結論</h2>
+  <ol><li><b>再行銷型受眾效率最好，興趣最弱。</b>興趣 37 包花 NT$471,372、ROAS 1.44；廣泛 22 包花 NT$519,118、ROAS 1.57；再行銷 28 包花 NT$377,803、ROAS 1.63。</li>
+<li><b>最會賣的受眾包：</b>「0826_超早鳥即將結束-煦暖曆煦暖曆IG互動7D~1Y - 複本 - 複本」2.37、「0826_超早鳥即將結束-煦暖曆煦暖曆instagram view 365」2.33、「0826_超早鳥即將結束煦暖曆-Instagram（社群媒體）」2.18。</li>
+<li><b>拖後腿的受眾包：</b>「影片觀看95% -  - 測試連結」花 NT$7,132、ROAS 0.14、「add to cart 180 days」花 NT$7,661、ROAS 0.64、「影片觀看95% - 複本 - 複本 - 複本 - 複本」花 NT$5,220、ROAS 0.70，建議降預算或換素材。</li>
+<li><b>年齡：</b>25-34、35-44、45-54 歲佔購買花費 87%，ROAS 25-34 1.44、35-44 1.69、45-54 1.65。偏弱：18-24 歲 1.08、65+ 歲 0.82。</li>
+<li><b>性別：</b>女性佔 77% 花費、ROAS 1.61；男性佔 21% 花費、ROAS 1.33。</li>
+<li><b>75 / 88 個受眾包開著 Advantage+ 受眾</b>，年齡與興趣只是建議值，系統會往外找人。另有 4 包設定與名稱可能不符，表格裡用紅框標出。</li>
+<li><b>素材：</b>表現最好：「103」2.77、「12.07_煦暖曆_阿寧剪大C丁丁_②語錄開場當頭棒喝_墨綠金框.mp4」2.44；花最多的「11.20_日日法華_Bread開箱_墨黑燙金底bar.mp4」花 NT$96,541、ROAS 2.18；建議收或換：「71折幹話」花 NT$7,885、ROAS 0.00、「lele_freemind」花 NT$6,135、ROAS 0.15、「幹話曆_大C開箱A_④結構C外框_過年預購v4_名牌置中.mp4」花 NT$5,758、ROAS 0.35。</li></ol>
+</section>
+
+<section aria-labelledby="h-adv" style="display:flex;flex-direction:column;gap:16px"><div class="sec-h"><h2 id="h-adv">素材製作建議</h2><span class="n">依品項｜前 7 天 12/11–12/17 → 近 7 天 12/18–12/24｜⚠️ 8 項沒素材・🔻 1 項下降・🟡 1 項微降・✅ 4 項健康</span></div><div class="adv-g"><div class="adv none"><div class="h">00買二送一<span>沒素材在跑</span></div><div class="m">近 14 天都沒投</div><div class="tip">👉 需要製作新素材</div></div><div class="adv none"><div class="h">00買三送一<span>沒素材在跑</span></div><div class="m">近 14 天都沒投</div><div class="tip">👉 需要製作新素材</div></div><div class="adv none"><div class="h">01煦暖曆<span>沒素材在跑</span></div><div class="m">近 7 天還花了 NT$163,120、ROAS 2.07，但素材都已暫停</div><div class="tip">👉 需要製作新素材</div></div><div class="adv none"><div class="h">02旅行機票日曆<span>沒素材在跑</span></div><div class="m">近 7 天還花了 NT$145,213、ROAS 1.21，但素材都已暫停</div><div class="tip">👉 需要製作新素材</div></div><div class="adv none"><div class="h">03星座日曆<span>沒素材在跑</span></div><div class="m">近 14 天都沒投</div><div class="tip">👉 需要製作新素材</div></div><div class="adv none"><div class="h">05花語曆<span>沒素材在跑</span></div><div class="m">近 14 天都沒投</div><div class="tip">👉 需要製作新素材</div></div><div class="adv none"><div class="h">06子想安慰曆<span>沒素材在跑</span></div><div class="m">近 14 天都沒投</div><div class="tip">👉 需要製作新素材</div></div><div class="adv none"><div class="h">10語錄卡<span>沒素材在跑</span></div><div class="m">近 7 天還花了 NT$1,933、ROAS 0.98，但素材都已暫停</div><div class="tip">👉 需要製作新素材</div></div><div class="adv down"><div class="h">15日日法華<span>下降中</span></div><div class="m">近 7 天 NT$103,886｜ROAS 1.71 → 2.10（+23%）｜在跑素材 2 支</div><div class="m">原因：在跑素材只剩 2 支</div><ul><li>11.20_日日法華_Bread開箱_墨黑燙金底bar.mp4｜🆕 新素材｜NT$96,541、ROAS 2.18 <a href="https://www.facebook.com/104946584515578/posts/1483070273978721" target="_blank" rel="noopener">貼文 ↗</a></li><li>11.20_日日法華_霖霖開箱_剪短版檀木金波底bar.mp4｜🆕 新素材｜NT$28、ROAS 0.00 <a href="https://www.facebook.com/104946584515578/posts/1483070287312053" target="_blank" rel="noopener">貼文 ↗</a></li></ul><div class="tip">👉 準備 1–2 支新素材替補</div></div><div class="adv slight"><div class="h">04幹話曆預購版<span>微降</span></div><div class="m">近 7 天 NT$67,410｜ROAS 1.46 → 1.25（-14%）｜在跑素材 8 支</div></div><div class="adv ok"><div class="h">04幹話曆<span>健康</span></div><div class="m">近 7 天 NT$222,001｜ROAS 1.29 → 1.23（-5%）｜在跑素材 4 支</div></div><div class="adv ok"><div class="h">07以馬內曆<span>健康</span></div><div class="m">近 7 天 NT$6,459｜ROAS 0.00 → 1.82｜在跑素材 3 支</div></div><div class="adv ok"><div class="h">14手帳(煦暖曆)<span>健康</span></div><div class="m">近 7 天 NT$464,861｜ROAS 1.53 → 1.53（-0%）｜在跑素材 10 支</div></div><div class="adv ok"><div class="h">16手機版日曆<span>健康</span></div><div class="m">近 7 天 NT$208,190｜ROAS 1.32 → 1.48（+13%）｜在跑素材 6 支</div></div></div></section>
+
+<section aria-labelledby="h-txt" style="display:flex;flex-direction:column;gap:12px"><div class="sec-h"><h2 id="h-txt">文字報告</h2><span class="n">原 LINE 文字訊息｜7 天｜點標題展開</span></div><details class="txt" open><summary>✔︎12/18–12/24（7天）｜ROAS&gt;2的廣告素材（投遞中、花費&gt;5,000，6 支素材／6 個廣告）<span>6 段</span></summary><div class="tb">103
+★投遞狀態：進行中
+★花費金額：NT$9,539
+★ROAS：2.77
+★結果值：NT$26,461
+★成果：20購買
+★每次成果成本：NT$477
+
+★所屬廣告組合名：九月幹話厭世語錄日曆0902 -幽默 (喜劇) - 複本
+★所屬行銷活動名：新十月幹話
+★貼文連結：<a href="https://www.facebook.com/104946584515578/posts/1406179858334430" target="_blank" rel="noopener">https://www.facebook.com/104946584515578/posts/1406179858334430</a></div><div class="tb">1115手帳_寫得下去的手帳.MOV - 複本 - 複本 - 複本
+★投遞狀態：進行中
+★花費金額：NT$8,666
+★ROAS：2.49
+★結果值：NT$21,582
+★成果：18購買
+★每次成果成本：NT$481
+
+★所屬廣告組合名：adv
+★所屬行銷活動名：手帳12月adv
+★貼文連結：<a href="https://www.facebook.com/104946584515578/posts/1480131377605944" target="_blank" rel="noopener">https://www.facebook.com/104946584515578/posts/1480131377605944</a></div><div class="tb">11.22_幹話曆_小編開箱_阿寧聲音版_開頭改本人錄音.mp4
+★投遞狀態：進行中
+★花費金額：NT$5,357
+★ROAS：2.36
+★結果值：NT$12,642
+★成果：8購買
+★每次成果成本：NT$670
+
+★所屬廣告組合名：ai
+★所屬行銷活動名：ADV testing 幹話預購20261204
+★貼文連結：<a href="https://www.facebook.com/104946584515578/posts/1475611341391281" target="_blank" rel="noopener">https://www.facebook.com/104946584515578/posts/1475611341391281</a></div><div class="tb">11.20_日日法華_Bread開箱_墨黑燙金底bar.mp4
+★投遞狀態：進行中
+★花費金額：NT$96,541
+★ROAS：2.18
+★結果值：NT$210,255
+★成果：138購買
+★每次成果成本：NT$700
+
+★所屬廣告組合名：adv
+★所屬行銷活動名：法華12
+★貼文連結：<a href="https://www.facebook.com/104946584515578/posts/1483070273978721" target="_blank" rel="noopener">https://www.facebook.com/104946584515578/posts/1483070273978721</a></div><div class="tb">1115手帳_阿寧開箱.MOV - 複本 - 複本 - 複本
+★投遞狀態：進行中
+★花費金額：NT$7,743
+★ROAS：2.11
+★結果值：NT$16,324
+★成果：14購買
+★每次成果成本：NT$553
+
+★所屬廣告組合名：adv
+★所屬行銷活動名：手帳12月adv
+★貼文連結：<a href="https://www.facebook.com/104946584515578/posts/1483037770648638" target="_blank" rel="noopener">https://www.facebook.com/104946584515578/posts/1483037770648638</a></div><div class="tb">九月煦暖曆手帳 早鳥倒數-日記 9:16
+★投遞狀態：進行中
+★花費金額：NT$50,777
+★ROAS：2.04
+★結果值：NT$103,386
+★成果：89購買
+★每次成果成本：NT$571
+
+★所屬廣告組合名：手帳-類似廣告受眾 (1% to 3%) - 影片觀看95%
+★所屬行銷活動名：換連結-台灣免運港澳1000手帳
+★貼文連結：<a href="https://www.facebook.com/104946584515578/posts/1410680757884340" target="_blank" rel="noopener">https://www.facebook.com/104946584515578/posts/1410680757884340</a></div></details><details class="txt"><summary>✘12/18–12/24（7天）｜ROAS&lt;1的廣告素材（投遞中、花費≧1000，1 支素材／1 個廣告，合計 NT$1,921）<span>1 段</span></summary><div class="tb">105.gif
+★投遞狀態：進行中
+★花費金額：NT$1,921
+★ROAS：0.96
+★結果值：NT$1,846
+★成果：2購買
+★每次成果成本：NT$960
+
+★所屬廣告組合名：九月幹話厭世語錄日曆0902 -幽默 (喜劇) - 複本
+★所屬行銷活動名：新十月幹話
+★貼文連結：<a href="https://www.facebook.com/104946584515578/posts/1406180028334413" target="_blank" rel="noopener">https://www.facebook.com/104946584515578/posts/1406180028334413</a></div></details><details class="txt"><summary>【14日素材趨勢】前7天 → 近7天 12/11–12/17 → 12/18–12/24（以素材合併、開著、兩段各花費≧2000）<span>15 段</span></summary><div class="tb">📈 效果遞增（2 支）</div><div class="tb">11.22_幹話曆_小編開箱_阿寧聲音版_開頭改本人錄音.mp4
+★上線：12/10（到 12/24 第 15 天）
+★ROAS：1.22 → 2.36（+94%）
+★每次成果成本：NT$933 → NT$670
+★近7天花費：NT$5,357｜成果 8購買
+★貼文連結：<a href="https://www.facebook.com/104946584515578/posts/1475611341391281" target="_blank" rel="noopener">https://www.facebook.com/104946584515578/posts/1475611341391281</a></div><div class="tb">阿寧開箱_幹話曆開箱.mp4（8 個廣告合計，連結為花費最高那個）
+★上線：11/23（到 12/24 第 32 天）
+★ROAS：0.52 → 0.89（+73%）
+★每次成果成本：NT$2,630 → NT$1,748
+★近7天花費：NT$8,742｜成果 5購買
+★貼文連結：<a href="https://www.facebook.com/104946584515578/posts/1486052367013845" target="_blank" rel="noopener">https://www.facebook.com/104946584515578/posts/1486052367013845</a></div><div class="tb">📉 效果遞減（1 支）</div><div class="tb">熊岳成_煦暖手帳.mp4
+★上線：12/5（到 12/24 第 20 天）
+★ROAS：2.70 → 1.59（-41%）
+★每次成果成本：NT$444 → NT$715
+★近7天花費：NT$5,720｜成果 8購買
+★頻率：1.3 → 1.3
+★點擊率：1.02% → 1.11%
+★CPM：NT$209 → NT$290
+★貼文連結：<a href="https://www.facebook.com/104946584515578/posts/1467351965550552" target="_blank" rel="noopener">https://www.facebook.com/104946584515578/posts/1467351965550552</a></div><div class="tb">🆕 新上線（不滿14天，9 支）</div><div class="tb">11.20_日日法華_Bread開箱_墨黑燙金底bar.mp4
+★上線：12/20（到 12/24 第 5 天）
+★近7天 ROAS：2.18｜每次成果成本：NT$700
+★近7天花費：NT$96,541｜成果 138購買
+★貼文連結：<a href="https://www.facebook.com/104946584515578/posts/1483070273978721" target="_blank" rel="noopener">https://www.facebook.com/104946584515578/posts/1483070273978721</a></div><div class="tb">xozMMBehvhnlmbsAHY2d0qZmWcwkItBiX3MW-X80zNQ.MP4（6 個廣告合計，連結為花費最高那個）
+★上線：12/16（到 12/24 第 9 天）
+★近7天 ROAS：1.75｜每次成果成本：NT$833
+★近7天花費：NT$37,504｜成果 45購買
+★貼文連結：<a href="https://www.facebook.com/104946584515578/posts/1479425717676510" target="_blank" rel="noopener">https://www.facebook.com/104946584515578/posts/1479425717676510</a></div><div class="tb">12.16_煦暖曆_手機日曆廣告_Widget換頁循環.mp4（2 個廣告合計，連結為花費最高那個）
+★上線：12/22（到 12/24 第 3 天）
+★近7天 ROAS：1.65｜每次成果成本：NT$613
+★近7天花費：NT$22,699｜成果 37購買
+★貼文連結：<a href="https://www.facebook.com/104946584515578/posts/1484982060454209" target="_blank" rel="noopener">https://www.facebook.com/104946584515578/posts/1484982060454209</a></div><div class="tb">stationerynichijyou（2 個廣告合計，連結為花費最高那個）
+★上線：12/18（到 12/24 第 7 天）
+★近7天 ROAS：1.61｜每次成果成本：NT$790
+★近7天花費：NT$87,653｜成果 111購買
+★貼文連結：<a href="https://www.facebook.com/105772901947694/posts/1866052808019807" target="_blank" rel="noopener">https://www.facebook.com/105772901947694/posts/1866052808019807</a></div><div class="tb">12.16_幹話曆_大C幹話連發_過年預購v7_底部文案三句輪播.mp4（2 個廣告合計，連結為花費最高那個）
+★上線：12/21（到 12/24 第 4 天）
+★近7天 ROAS：1.51｜每次成果成本：NT$753
+★近7天花費：NT$4,518｜成果 6購買
+★貼文連結：<a href="https://www.facebook.com/104946584515578/posts/1484001447218937" target="_blank" rel="noopener">https://www.facebook.com/104946584515578/posts/1484001447218937</a></div><div class="tb">手帳_聖誕現貨_繆秝原片_聖誕配樂v2_1203 (1).mp4（3 個廣告合計，連結為花費最高那個）
+★上線：12/17（到 12/24 第 8 天）
+★近7天 ROAS：1.44｜每次成果成本：NT$752
+★近7天花費：NT$36,105｜成果 48購買
+★貼文連結：<a href="https://www.facebook.com/104946584515578/posts/1480504707568611" target="_blank" rel="noopener">https://www.facebook.com/104946584515578/posts/1480504707568611</a></div><div class="tb">chengviii（2 個廣告合計，連結為花費最高那個）
+★上線：12/18（到 12/24 第 7 天）
+★近7天 ROAS：1.20｜每次成果成本：NT$1,145
+★近7天花費：NT$18,323｜成果 16購買
+★貼文連結：<a href="https://www.facebook.com/103070132517492/posts/1769094328112429" target="_blank" rel="noopener">https://www.facebook.com/103070132517492/posts/1769094328112429</a></div><div class="tb">wa7BYvg0lxzKwGhp0eJqJL6YkKzW4KxaWyaXqMArkyY.MP4（7 個廣告合計，連結為花費最高那個）
+★上線：12/16（到 12/24 第 9 天）
+★近7天 ROAS：1.11｜每次成果成本：NT$1,015
+★近7天花費：NT$7,106｜成果 7購買
+★貼文連結：<a href="https://www.facebook.com/104946584515578/posts/1479425707676511" target="_blank" rel="noopener">https://www.facebook.com/104946584515578/posts/1479425707676511</a></div><div class="tb">12.21_手機版幹話曆_點開小人動畫唸幹話_想得開五連發_v1.mp4（2 個廣告合計，連結為花費最高那個）
+★上線：12/22（到 12/24 第 3 天）
+★近7天 ROAS：0.93｜每次成果成本：NT$1,100
+★近7天花費：NT$13,198｜成果 12購買
+★貼文連結：<a href="https://www.facebook.com/104946584515578/posts/1484982037120878" target="_blank" rel="noopener">https://www.facebook.com/104946584515578/posts/1484982037120878</a></div></details><details class="txt"><summary>【受眾｜廣告組合分析】近7天 12/18–12/24（開著、花費≧1000，9 個，依花費排序）<span>9 段</span></summary><div class="tb">adv
+★投遞狀態：進行中
+★花費金額：NT$165,649
+★ROAS：1.67
+★結果值：NT$276,142
+★成果：238購買
+★每次成果成本：NT$696
+
+★所屬行銷活動名：手帳12月adv</div><div class="tb">adv
+★投遞狀態：進行中
+★花費金額：NT$101,740
+★ROAS：2.12
+★結果值：NT$216,163
+★成果：143購買
+★每次成果成本：NT$711
+
+★所屬行銷活動名：法華12</div><div class="tb">幹話厭世語錄日曆 Facebook（社群媒體） - 複本
+★投遞狀態：進行中
+★花費金額：NT$84,185
+★ROAS：1.47
+★結果值：NT$124,171
+★成果：97購買
+★每次成果成本：NT$868
+
+★所屬行銷活動名：新十月幹話</div><div class="tb">手帳-類似廣告受眾 (1% to 3%) - 影片觀看95%
+★投遞狀態：進行中
+★花費金額：NT$82,251
+★ROAS：1.76
+★結果值：NT$144,483
+★成果：123購買
+★每次成果成本：NT$669
+
+★所屬行銷活動名：換連結-台灣免運港澳1000手帳</div><div class="tb">禮物（社會觀念） - 複本
+★投遞狀態：進行中
+★花費金額：NT$64,208
+★ROAS：1.65
+★結果值：NT$105,705
+★成果：92購買
+★每次成果成本：NT$698
+
+★所屬行銷活動名：1216手機版幹話</div><div class="tb">ai
+★投遞狀態：進行中
+★花費金額：NT$55,436
+★ROAS：1.34
+★結果值：NT$74,284
+★成果：55購買
+★每次成果成本：NT$1,008
+
+★所屬行銷活動名：ADV testing 幹話預購20261204</div><div class="tb">類似廣告受眾 (TW, 3%) - 2025 煦暖曆官網｜CyberBiz - Website using Purchase
+★投遞狀態：進行中
+★花費金額：NT$43,473
+★ROAS：1.46
+★結果值：NT$63,386
+★成果：60購買
+★每次成果成本：NT$725
+
+★所屬行銷活動名：1126手帳</div><div class="tb">英雄聯盟（電玩遊戲）
+★投遞狀態：進行中
+★花費金額：NT$37,572
+★ROAS：1.82
+★結果值：NT$68,327
+★成果：48購買
+★每次成果成本：NT$783
+
+★所屬行銷活動名：1217幹話手機版</div><div class="tb">九月幹話厭世語錄日曆0902 -幽默 (喜劇) - 複本
+★投遞狀態：進行中
+★花費金額：NT$15,772
+★ROAS：1.98
+★結果值：NT$31,221
+★成果：24購買
+★每次成果成本：NT$657
+
+★所屬行銷活動名：新十月幹話</div></details></section>
+
+<section aria-labelledby="h-aud" style="display:flex;flex-direction:column;gap:16px">
+  <div class="sec-h"><h2 id="h-aud">受眾分析</h2><span class="n">購買目標的受眾包｜長條長度＝花費、顏色＝ROAS</span></div>
+  <div class="charts">
+    <div class="panel"><h3>受眾類型</h3><div class="hb"><div class="hb-l">興趣（37 包）</div><div class="hb-t"><div class="hb-f mid" style="width:90.8%"></div></div><div class="hb-v">NT$471,372<span>ROAS 1.44｜529 購買</span></div></div>
+<div class="hb"><div class="hb-l">廣泛（22 包）</div><div class="hb-t"><div class="hb-f mid" style="width:100.0%"></div></div><div class="hb-v">NT$519,118<span>ROAS 1.57｜625 購買</span></div></div>
+<div class="hb"><div class="hb-l">再行銷（28 包）</div><div class="hb-t"><div class="hb-f mid" style="width:72.8%"></div></div><div class="hb-v">NT$377,803<span>ROAS 1.63｜466 購買</span></div></div></div>
+    <div class="panel"><h3>年齡層（實際成效）</h3><div class="hb"><div class="hb-l">18-24</div><div class="hb-t"><div class="hb-f mid" style="width:15.8%"></div></div><div class="hb-v">NT$80,613<span>ROAS 1.08｜80 購買</span></div></div>
+<div class="hb"><div class="hb-l">25-34</div><div class="hb-t"><div class="hb-f mid" style="width:100.0%"></div></div><div class="hb-v">NT$510,721<span>ROAS 1.44｜595 購買</span></div></div>
+<div class="hb"><div class="hb-l">35-44</div><div class="hb-t"><div class="hb-f mid" style="width:88.1%"></div></div><div class="hb-v">NT$449,889<span>ROAS 1.69｜567 購買</span></div></div>
+<div class="hb"><div class="hb-l">45-54</div><div class="hb-t"><div class="hb-f mid" style="width:45.9%"></div></div><div class="hb-v">NT$234,190<span>ROAS 1.65｜286 購買</span></div></div>
+<div class="hb"><div class="hb-l">55-64</div><div class="hb-t"><div class="hb-f mid" style="width:14.5%"></div></div><div class="hb-v">NT$73,862<span>ROAS 1.71｜83 購買</span></div></div>
+<div class="hb"><div class="hb-l">65+</div><div class="hb-t"><div class="hb-f bad" style="width:3.1%"></div></div><div class="hb-v">NT$16,058<span>ROAS 0.82｜10 購買</span></div></div>
+<div class="hb"><div class="hb-l">未知</div><div class="hb-t"><div class="hb-f bad" style="width:0.6%"></div></div><div class="hb-v">NT$2,960<span>ROAS 0.00｜0 購買</span></div></div></div>
+    <div class="panel"><h3>性別（實際成效）</h3><div class="hb"><div class="hb-l">女性</div><div class="hb-t"><div class="hb-f mid" style="width:100.0%"></div></div><div class="hb-v">NT$1,060,024<span>ROAS 1.61｜1316 購買</span></div></div>
+<div class="hb"><div class="hb-l">男性</div><div class="hb-t"><div class="hb-f mid" style="width:27.7%"></div></div><div class="hb-v">NT$293,861<span>ROAS 1.33｜295 購買</span></div></div>
+<div class="hb"><div class="hb-l">未知</div><div class="hb-t"><div class="hb-f bad" style="width:1.4%"></div></div><div class="hb-v">NT$14,408<span>ROAS 0.85｜10 購買</span></div></div>
+      <div class="legend"><span><i style="background:var(--good)"></i>ROAS ≥ 2</span><span><i style="background:var(--mid)"></i>1–2</span><span><i style="background:var(--bad)"></i>&lt; 1</span><span><i style="background:var(--na)"></i>花費 &lt; 500 不評</span></div></div>
+  </div>
+  <h3 style="margin:8px 0 0">各受眾包設定與成效（依花費排序）</h3>
+  <p class="note">年齡是受眾包的設定值；有「Advantage+ 建議值」標籤的，系統可以超出這個範圍投放。藍框是包含的自訂受眾，虛線是排除的受眾。灰色列是目前已暫停、但 12/18–12/24 期間仍有花費的受眾包。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>受眾包</th><th>年齡／性別／興趣設定</th><th class="num">花費</th><th class="num">購買</th><th class="num">ROAS</th><th class="num">每次購買成本</th><th class="num">點擊率</th></tr></thead>
+    <tbody><tr class="on"><td class="nm"><div class="an">adv</div><div class="sub"><span class="st on">投遞中</span><span class="tag">廣泛</span>目標：購買｜18 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="muted">無（交給系統找人）</span></div></td>
+<td class="num" data-l="花費">NT$165,649</td><td class="num" data-l="購買">238</td><td class="num" data-l="ROAS"><span class="r mid">1.67</span></td><td class="num" data-l="每次購買成本">NT$696</td><td class="num" data-l="點擊率">1.15%</td></tr>
+<tr class="on"><td class="nm"><div class="an">adv</div><div class="sub"><span class="st on">投遞中</span><span class="tag">廣泛</span>目標：購買｜4 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、SG、HK、TW</div><div class="chips"><span class="chip ex">排除：排除60 天購買</span><span class="chip ex">排除：官網顧客_B_送禮型一次買2本以上_近60天_1127</span><span class="chip ex">排除：官網顧客_C_高價值消費2000以上或回購_近60天_1127</span><span class="chip ex">排除：add payment info 180 day</span></div></td>
+<td class="num" data-l="花費">NT$101,740</td><td class="num" data-l="購買">143</td><td class="num" data-l="ROAS"><span class="r good">2.12</span></td><td class="num" data-l="每次購買成本">NT$711</td><td class="num" data-l="點擊率">1.38%</td></tr>
+<tr class="on"><td class="nm"><div class="an">幹話厭世語錄日曆 Facebook（社群媒體） - 複本</div><div class="sub"><span class="st on">投遞中</span><span class="tag">興趣</span>目標：購買｜8 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、MY、HK、TW</div><div class="chips"><span class="chip">Facebook（社群媒體）</span><span class="chip">YouTube（串流服務）</span><span class="chip">Facebook Page admins</span></div></td>
+<td class="num" data-l="花費">NT$84,185</td><td class="num" data-l="購買">97</td><td class="num" data-l="ROAS"><span class="r mid">1.47</span></td><td class="num" data-l="每次購買成本">NT$868</td><td class="num" data-l="點擊率">0.89%</td></tr>
+<tr class="on"><td class="nm"><div class="an">手帳-類似廣告受眾 (1% to 3%) - 影片觀看95%</div><div class="sub"><span class="st on">投遞中</span><span class="tag">再行銷</span>目標：購買｜2 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> TW</div><div class="chips"><span class="chip ca">影片觀看95%</span><span class="chip ca">類似廣告受眾 (1% to 3%) - 影片觀看95%</span></div></td>
+<td class="num" data-l="花費">NT$82,251</td><td class="num" data-l="購買">123</td><td class="num" data-l="ROAS"><span class="r mid">1.76</span></td><td class="num" data-l="每次購買成本">NT$669</td><td class="num" data-l="點擊率">1.21%</td></tr>
+<tr class="on"><td class="nm"><div class="an">禮物（社會觀念） - 複本</div><div class="sub"><span class="st on">投遞中</span><span class="tag">興趣</span>目標：購買｜4 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip">禮物（社會觀念）</span><span class="chip">禮品店 (購物)</span><span class="chip">生日（活動）</span><span class="chip">網路購物（零售）</span><span class="chip">Upcoming birthday</span></div></td>
+<td class="num" data-l="花費">NT$64,208</td><td class="num" data-l="購買">92</td><td class="num" data-l="ROAS"><span class="r mid">1.65</span></td><td class="num" data-l="每次購買成本">NT$698</td><td class="num" data-l="點擊率">1.12%</td></tr>
+<tr class="off"><td class="nm"><div class="an">adv</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">廣泛</span>目標：購買｜13 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+</div><div><b>性別</b> 不限｜<b>地區</b> MO、SG、HK、TW</div><div class="chips"><span class="muted">無（交給系統找人）</span></div></td>
+<td class="num" data-l="花費">NT$63,344</td><td class="num" data-l="購買">59</td><td class="num" data-l="ROAS"><span class="r mid">1.48</span></td><td class="num" data-l="每次購買成本">NT$1,074</td><td class="num" data-l="點擊率">0.86%</td></tr>
+<tr class="on"><td class="nm"><div class="an">ai</div><div class="sub"><span class="st on">投遞中</span><span class="tag">廣泛</span>目標：購買｜17 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> SG、HK、TW</div><div class="chips"><span class="muted">無（交給系統找人）</span></div></td>
+<td class="num" data-l="花費">NT$55,436</td><td class="num" data-l="購買">55</td><td class="num" data-l="ROAS"><span class="r mid">1.34</span></td><td class="num" data-l="每次購買成本">NT$1,008</td><td class="num" data-l="點擊率">1.05%</td></tr>
+<tr class="on"><td class="nm"><div class="an">類似廣告受眾 (TW, 3%) - 2025 煦暖曆官網｜CyberBiz - Website using Purchase</div><div class="sub"><span class="st on">投遞中</span><span class="tag">再行銷</span>目標：購買｜5 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip ca">類似廣告受眾 (TW, 3%) - 2025 煦暖曆官網｜CyberBiz - Website using Purchase</span><span class="chip ca">類似廣告受眾 (TW, 3%) - 2026煦暖曆問卷受眾（2026 Sed)</span><span class="chip ca">類似廣告受眾 (TW, 3%) - 2026 煦暖曆官網｜CyberBiz - Website using Purchase</span><span class="chip ca">instagram view  365</span><span class="chip ca">瀏覽365fb</span></div></td>
+<td class="num" data-l="花費">NT$43,473</td><td class="num" data-l="購買">60</td><td class="num" data-l="ROAS"><span class="r mid">1.46</span></td><td class="num" data-l="每次購買成本">NT$725</td><td class="num" data-l="點擊率">1.12%</td></tr>
+<tr class="off"><td class="nm"><div class="an">0826_超早鳥即將結束-煦暖曆煦暖曆IG互動7D~1Y - 複本 - 複本</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">再行銷</span>目標：購買｜5 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、MY、SG、HK、TW</div><div class="chips"><span class="chip ca">2026煦暖曆系列購買名單</span><span class="chip ca">v</span><span class="chip ca">ig 365互動貼文</span><span class="chip ca">已追蹤用戶ＩＧ</span><span class="chip ca">video view 75%</span><span class="chip ca">類似廣告受眾 (1%) - catalog search once 180 d</span><span class="chip ca">類似廣告受眾 (1% to 2%) - catalog search once 180 d</span></div></td>
+<td class="num" data-l="花費">NT$40,894</td><td class="num" data-l="購買">59</td><td class="num" data-l="ROAS"><span class="r good">2.37</span></td><td class="num" data-l="每次購買成本">NT$693</td><td class="num" data-l="點擊率">1.04%</td></tr>
+<tr class="on"><td class="nm"><div class="an">英雄聯盟（電玩遊戲）</div><div class="sub"><span class="st on">投遞中</span><span class="tag">興趣</span>目標：購買｜5 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、MY、SG、HK、TW</div><div class="chips"><span class="chip">LOL</span><span class="chip">英雄聯盟（電玩遊戲）</span><span class="chip">俠盜獵車手 V</span><span class="chip ex">排除：排除90 天</span><span class="chip ex">排除：官網顧客_B_送禮型一次買2本以上_近60天_1127</span><span class="chip ex">排除：官網顧客_C_高價值消費2000以上或回購_近60天_1127</span></div></td>
+<td class="num" data-l="花費">NT$37,572</td><td class="num" data-l="購買">48</td><td class="num" data-l="ROAS"><span class="r mid">1.82</span></td><td class="num" data-l="每次購買成本">NT$783</td><td class="num" data-l="點擊率">1.03%</td></tr>
+<tr class="off"><td class="nm"><div class="an">手帳</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">廣泛</span>目標：購買｜3 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> TW</div><div class="chips"><span class="muted">無（交給系統找人）</span></div></td>
+<td class="num" data-l="花費">NT$33,208</td><td class="num" data-l="購買">34</td><td class="num" data-l="ROAS"><span class="r mid">1.15</span></td><td class="num" data-l="每次購買成本">NT$977</td><td class="num" data-l="點擊率">1.58%</td></tr>
+<tr class="off"><td class="nm"><div class="an">0826_超早鳥即將結束煦暖曆-Instagram（社群媒體）</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">興趣</span>目標：購買｜1 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、MY、SG、HK、TW</div><div class="chips"><span class="chip">Netflix（串流服務）</span><span class="chip">Instagram（社群媒體）</span><span class="chip">YouTube（串流服務）</span></div></td>
+<td class="num" data-l="花費">NT$31,262</td><td class="num" data-l="購買">54</td><td class="num" data-l="ROAS"><span class="r good">2.18</span></td><td class="num" data-l="每次購買成本">NT$579</td><td class="num" data-l="點擊率">0.81%</td></tr>
+<tr class="off"><td class="nm"><div class="an">快樂（情感）</div><div class="sub"><span class="st off">已暫停</span><span class="tag">興趣</span>目標：購買｜5 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip">趣味 (興趣和休閒活動)</span><span class="chip">笑</span><span class="chip">笑話</span><span class="chip">快樂（情感）</span></div></td>
+<td class="num" data-l="花費">NT$31,026</td><td class="num" data-l="購買">36</td><td class="num" data-l="ROAS"><span class="r mid">1.44</span></td><td class="num" data-l="每次購買成本">NT$862</td><td class="num" data-l="點擊率">1.29%</td></tr>
+<tr class="off"><td class="nm"><div class="an">手機版新連結類似廣告受眾 (TW, 1% to 5%) - 語錄卡_VC_30days</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">再行銷</span>目標：購買｜1 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> TW</div><div class="chips"><span class="chip ca">類似廣告受眾 (TW, 3%) - 語錄卡_VC_30days</span><span class="chip ca">類似廣告受眾 (TW, 1% to 5%) - 語錄卡_VC_30days</span></div></td>
+<td class="num" data-l="花費">NT$30,941</td><td class="num" data-l="購買">37</td><td class="num" data-l="ROAS"><span class="r mid">1.58</span></td><td class="num" data-l="每次購買成本">NT$836</td><td class="num" data-l="點擊率">2.21%</td></tr>
+<tr class="off"><td class="nm"><div class="an">ai 新客人 -</div><div class="sub"><span class="st off">已暫停</span><span class="tag">廣泛</span>目標：購買｜5 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="muted">無（交給系統找人）</span></div></td>
+<td class="num" data-l="花費">NT$29,238</td><td class="num" data-l="購買">41</td><td class="num" data-l="ROAS"><span class="r mid">1.57</span></td><td class="num" data-l="每次購買成本">NT$713</td><td class="num" data-l="點擊率">0.91%</td></tr>
+<tr class="off"><td class="nm"><div class="an">台灣</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">廣泛</span>目標：購買｜10 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+</div><div><b>性別</b> 不限｜<b>地區</b> TW</div><div class="chips"><span class="muted">無（交給系統找人）</span></div></td>
+<td class="num" data-l="花費">NT$23,831</td><td class="num" data-l="購買">20</td><td class="num" data-l="ROAS"><span class="r bad">0.99</span></td><td class="num" data-l="每次購買成本">NT$1,192</td><td class="num" data-l="點擊率">1.06%</td></tr>
+<tr class="off"><td class="nm"><div class="an">0826_超早鳥即將結束-近期壽星</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">興趣</span>目標：購買｜2 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、MY、SG、HK、TW</div><div class="chips"><span class="chip">Upcoming birthday</span><span class="chip">Birthday in December</span><span class="chip">Birthday in November</span><span class="chip">Birthday in October</span><span class="chip">Birthday in September</span><span class="chip ex">排除：排除60 天購買</span><span class="chip ex">排除：排除90 天</span><span class="chip ex">排除：visit 180</span><span class="chip ex">排除：add to cart 180 days</span></div></td>
+<td class="num" data-l="花費">NT$22,409</td><td class="num" data-l="購買">18</td><td class="num" data-l="ROAS"><span class="r mid">1.07</span></td><td class="num" data-l="每次購買成本">NT$1,245</td><td class="num" data-l="點擊率">0.82%</td></tr>
+<tr class="off"><td class="nm"><div class="an">0826_超早鳥即將結束-近期壽星</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">興趣</span>目標：購買｜2 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> TW</div><div class="chips"><span class="chip">禮物（社會觀念）</span><span class="chip">生日（活動）</span><span class="chip">Upcoming birthday</span></div></td>
+<td class="num" data-l="花費">NT$22,085</td><td class="num" data-l="購買">20</td><td class="num" data-l="ROAS"><span class="r mid">1.32</span></td><td class="num" data-l="每次購買成本">NT$1,104</td><td class="num" data-l="點擊率">0.90%</td></tr>
+<tr class="off"><td class="nm"><div class="an">0902-煦暖曆超早鳥氣味 - 複本</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">興趣</span>目標：購買｜1 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、MY、SG、HK、TW</div><div class="chips"><span class="chip">生活品質（心理學）</span><span class="chip">味覺</span><span class="chip">氣味</span></div></td>
+<td class="num" data-l="花費">NT$21,201</td><td class="num" data-l="購買">23</td><td class="num" data-l="ROAS"><span class="r mid">1.72</span></td><td class="num" data-l="每次購買成本">NT$922</td><td class="num" data-l="點擊率">0.88%</td></tr>
+<tr class="off"><td class="nm"><div class="an">已追蹤用戶ＩＧ</div><div class="sub"><span class="st off">已暫停</span><span class="tag">再行銷</span>目標：購買｜1 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、MY、SG、HK、TW</div><div class="chips"><span class="chip ca">已追蹤用戶ＩＧ</span><span class="chip ca">華南銀行</span></div></td>
+<td class="num" data-l="花費">NT$20,435</td><td class="num" data-l="購買">28</td><td class="num" data-l="ROAS"><span class="r mid">1.80</span></td><td class="num" data-l="每次購買成本">NT$730</td><td class="num" data-l="點擊率">1.50%</td></tr>
+<tr class="off"><td class="nm"><div class="an">生活品質（心理學）</div><div class="sub"><span class="st off">已暫停</span><span class="tag">興趣</span>目標：購買｜1 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip">生活品質（心理學）</span><span class="chip">時間管理</span><span class="chip">Personal organizer</span><span class="chip">筆記本</span><span class="chip">日記</span></div></td>
+<td class="num" data-l="花費">NT$18,496</td><td class="num" data-l="購買">20</td><td class="num" data-l="ROAS"><span class="r mid">1.36</span></td><td class="num" data-l="每次購買成本">NT$925</td><td class="num" data-l="點擊率">1.20%</td></tr>
+<tr class="off"><td class="nm"><div class="an">煦暖曆IG互動7D~1Y</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">再行銷</span>目標：購買｜2 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、MY、HK、TW</div><div class="chips"><span class="chip ca">煦暖曆IG互動7D~1Y</span><span class="chip ca">ig 365互動貼文</span></div></td>
+<td class="num" data-l="花費">NT$17,565</td><td class="num" data-l="購買">23</td><td class="num" data-l="ROAS"><span class="r mid">1.97</span></td><td class="num" data-l="每次購買成本">NT$764</td><td class="num" data-l="點擊率">0.85%</td></tr>
+<tr class="on"><td class="nm"><div class="an">九月幹話厭世語錄日曆0902 -幽默 (喜劇) - 複本</div><div class="sub"><span class="st on">投遞中</span><span class="tag">興趣</span>目標：購買｜3 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、JP、MY、SG、HK、TW</div><div class="chips"><span class="chip">笑話</span><span class="chip">幽默 (喜劇)</span></div></td>
+<td class="num" data-l="花費">NT$15,772</td><td class="num" data-l="購買">24</td><td class="num" data-l="ROAS"><span class="r mid">1.98</span></td><td class="num" data-l="每次購買成本">NT$657</td><td class="num" data-l="點擊率">0.87%</td></tr>
+<tr class="off"><td class="nm"><div class="an">0826_超早鳥即將結束-煦暖曆煦暖曆instagram view 365</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">再行銷</span>目標：購買｜2 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、MY、SG、HK、TW</div><div class="chips"><span class="chip ca">instagram view  365</span><span class="chip ca">已追蹤用戶ＩＧ</span><span class="chip ca">曾和任何貼文或廣告有互動的用戶ins</span></div></td>
+<td class="num" data-l="花費">NT$15,337</td><td class="num" data-l="購買">23</td><td class="num" data-l="ROAS"><span class="r good">2.33</span></td><td class="num" data-l="每次購買成本">NT$667</td><td class="num" data-l="點擊率">0.86%</td></tr>
+<tr class="off"><td class="nm"><div class="an">煦暖曆IG互動7D~1Y - 複本</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">再行銷</span>目標：購買｜2 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、MY、HK、TW</div><div class="chips"><span class="chip ca">煦暖曆IG互動7D~1Y</span><span class="chip ca">ig 365互動貼文</span></div></td>
+<td class="num" data-l="花費">NT$14,780</td><td class="num" data-l="購買">18</td><td class="num" data-l="ROAS"><span class="r good">2.07</span></td><td class="num" data-l="每次購買成本">NT$821</td><td class="num" data-l="點擊率">0.80%</td></tr>
+<tr class="off"><td class="nm"><div class="an">煦暖曆IG互動7D~1Y</div><div class="sub"><span class="st off">已暫停</span><span class="tag">再行銷</span>目標：購買｜2 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、MY、SG、HK、TW</div><div class="chips"><span class="chip ca">煦暖曆IG互動7D~1Y</span><span class="chip ca">v</span><span class="chip ca">video view 75%</span></div></td>
+<td class="num" data-l="花費">NT$14,547</td><td class="num" data-l="購買">19</td><td class="num" data-l="ROAS"><span class="r mid">1.72</span></td><td class="num" data-l="每次購買成本">NT$766</td><td class="num" data-l="點擊率">1.34%</td></tr>
+<tr class="off"><td class="nm"><div class="an">十一月煦暖曆--韓國流行音樂（音樂） - 複本</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">興趣</span>目標：購買｜3 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、MY、SG、HK、TW</div><div class="chips"><span class="chip">韓國流行音樂（音樂）</span><span class="chip">韓國電視劇（電視節目）</span></div></td>
+<td class="num" data-l="花費">NT$14,544</td><td class="num" data-l="購買">19</td><td class="num" data-l="ROAS"><span class="r mid">1.83</span></td><td class="num" data-l="每次購買成本">NT$765</td><td class="num" data-l="點擊率">0.61%</td></tr>
+<tr class="off"><td class="nm"><div class="an">0826_超早鳥即將結束-Airbnb（住宿）</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">興趣</span>目標：購買｜2 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、MY、SG、HK、TW</div><div class="chips"><span class="chip">旅遊網站（網站）</span><span class="chip">Airbnb（住宿）</span><span class="chip">TripAdvisor（旅遊觀光業）</span><span class="chip">Booking.com（旅遊觀光業）</span><span class="chip ex">排除：排除60 天購買</span><span class="chip ex">排除：排除90 天</span><span class="chip ex">排除：visit 180</span><span class="chip ex">排除：add to cart 180 days</span></div></td>
+<td class="num" data-l="花費">NT$14,410</td><td class="num" data-l="購買">13</td><td class="num" data-l="ROAS"><span class="r mid">1.05</span></td><td class="num" data-l="每次購買成本">NT$1,108</td><td class="num" data-l="點擊率">0.60%</td></tr>
+<tr class="off"><td class="nm"><div class="an">禮物（社會觀念） - 測試連結</div><div class="sub"><span class="st off">已暫停</span><span class="tag">興趣</span>目標：購買｜4 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip">禮物（社會觀念）</span><span class="chip">禮品店 (購物)</span><span class="chip">生日（活動）</span><span class="chip">網路購物（零售）</span><span class="chip">Upcoming birthday</span></div></td>
+<td class="num" data-l="花費">NT$14,128</td><td class="num" data-l="購買">11</td><td class="num" data-l="ROAS"><span class="r mid">1.06</span></td><td class="num" data-l="每次購買成本">NT$1,284</td><td class="num" data-l="點擊率">0.95%</td></tr>
+<tr class="off"><td class="nm"><div class="an">禮物（社會觀念） - 複本 - 複本</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">興趣</span>目標：購買｜6 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip">禮物（社會觀念）</span><span class="chip">禮品店 (購物)</span><span class="chip">生日（活動）</span><span class="chip">網路購物（零售）</span><span class="chip">Upcoming birthday</span><span class="chip ex">排除：排除60 天購買</span><span class="chip ex">排除：排除90 天</span><span class="chip ex">排除：visit 180</span></div></td>
+<td class="num" data-l="花費">NT$11,893</td><td class="num" data-l="購買">11</td><td class="num" data-l="ROAS"><span class="r bad">0.87</span></td><td class="num" data-l="每次購買成本">NT$1,081</td><td class="num" data-l="點擊率">0.83%</td></tr>
+<tr class="off"><td class="nm"><div class="an">0826_超早鳥即將結束-幹話日曆已追蹤用戶ＩＧ</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">再行銷</span>目標：購買｜1 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> TW</div><div class="chips"><span class="chip ca">v</span><span class="chip ca">已追蹤用戶ＩＧ</span><span class="chip ca">曾和任何貼文或廣告有互動的用戶ins</span></div></td>
+<td class="num" data-l="花費">NT$11,821</td><td class="num" data-l="購買">12</td><td class="num" data-l="ROAS"><span class="r mid">1.06</span></td><td class="num" data-l="每次購買成本">NT$985</td><td class="num" data-l="點擊率">0.59%</td></tr>
+<tr class="off"><td class="nm"><div class="an">影片觀看95% - 複本 - 複本</div><div class="sub"><span class="st off">已暫停</span><span class="tag">再行銷</span>目標：購買｜7 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip ca">影片觀看95%</span><span class="chip ca">類似廣告受眾 (1% to 3%) - 影片觀看95%</span></div></td>
+<td class="num" data-l="花費">NT$10,881</td><td class="num" data-l="購買">13</td><td class="num" data-l="ROAS"><span class="r mid">1.42</span></td><td class="num" data-l="每次購買成本">NT$837</td><td class="num" data-l="點擊率">1.45%</td></tr>
+<tr class="off"><td class="nm"><div class="an">曾與影片互動</div><div class="sub"><span class="st off">已暫停</span><span class="tag">再行銷</span>目標：購買｜2 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip ca">曾與影片互動</span></div></td>
+<td class="num" data-l="花費">NT$10,816</td><td class="num" data-l="購買">12</td><td class="num" data-l="ROAS"><span class="r mid">1.66</span></td><td class="num" data-l="每次購買成本">NT$901</td><td class="num" data-l="點擊率">1.18%</td></tr>
+<tr class="off"><td class="nm"><div class="an">小貓（貓）</div><div class="sub"><span class="st off">已暫停</span><span class="tag">興趣</span>目標：購買｜2 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip">波斯貓 (貓)</span><span class="chip">小貓（貓）</span><span class="chip">威爾斯柯基犬</span><span class="chip">貓（動物）</span><span class="chip">狗（動物）</span><span class="chip">英國短毛貓</span><span class="chip ex">排除：排除60 天購買</span><span class="chip ex">排除：排除90 天</span><span class="chip ex">排除：visit 180</span></div></td>
+<td class="num" data-l="花費">NT$10,429</td><td class="num" data-l="購買">8</td><td class="num" data-l="ROAS"><span class="r mid">1.46</span></td><td class="num" data-l="每次購買成本">NT$1,304</td><td class="num" data-l="點擊率">0.94%</td></tr>
+<tr class="off"><td class="nm"><div class="an">Literature (publications) - 複本</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">興趣</span>目標：購買｜1 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 23–45</div><div><b>性別</b> 不限｜<b>地區</b> SG、TW</div><div class="chips"><span class="chip">閱讀（傳播）</span><span class="chip">創意寫作（文學）</span><span class="chip">文學（藝術）</span><span class="chip">書籍（媒體刊物）</span><span class="chip">寫作（傳播）</span><span class="chip ex">排除：煦暖曆IG互動7D~1Y</span><span class="chip ex">排除：排除90 天</span></div></td>
+<td class="num" data-l="花費">NT$8,922</td><td class="num" data-l="購買">6</td><td class="num" data-l="ROAS"><span class="r bad">0.70</span></td><td class="num" data-l="每次購買成本">NT$1,487</td><td class="num" data-l="點擊率">0.94%</td></tr>
+<tr class="off"><td class="nm"><div class="an">幹話</div><div class="sub"><span class="st off">已暫停</span><span class="tag">廣泛</span>目標：購買｜4 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> TW</div><div class="chips"><span class="muted">無（交給系統找人）</span></div></td>
+<td class="num" data-l="花費">NT$8,424</td><td class="num" data-l="購買">7</td><td class="num" data-l="ROAS"><span class="r mid">1.36</span></td><td class="num" data-l="每次購買成本">NT$1,203</td><td class="num" data-l="點擊率">1.37%</td></tr>
+<tr class="off"><td class="nm"><div class="an">page view 180 days</div><div class="sub"><span class="st off">已暫停</span><span class="tag">再行銷</span>目標：購買｜2 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip ca">page view 180 days</span><span class="chip ca">visit 180</span></div></td>
+<td class="num" data-l="花費">NT$8,223</td><td class="num" data-l="購買">9</td><td class="num" data-l="ROAS"><span class="r mid">1.27</span></td><td class="num" data-l="每次購買成本">NT$914</td><td class="num" data-l="點擊率">1.29%</td></tr>
+<tr class="off"><td class="nm"><div class="an">女性-諷刺</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">興趣</span>目標：購買｜3 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+</div><div><b>性別</b> 女｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip">諷刺</span><span class="chip">網路迷因（流行文化）</span><span class="chip ex">排除：2026煦暖曆系列購買名單</span><span class="chip ex">排除：60天排除</span><span class="chip ex">排除：排除60 天購買</span><span class="chip ex">排除：官網顧客_B_送禮型一次買2本以上_近60天_1127</span><span class="chip ex">排除：官網顧客_C_高價值消費2000以上或回購_近60天_1127</span></div></td>
+<td class="num" data-l="花費">NT$7,917</td><td class="num" data-l="購買">9</td><td class="num" data-l="ROAS"><span class="r mid">1.47</span></td><td class="num" data-l="每次購買成本">NT$880</td><td class="num" data-l="點擊率">1.00%</td></tr>
+<tr class="off"><td class="nm"><div class="an">add to cart 180 days</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">再行銷</span>目標：購買｜3 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> TW</div><div class="chips"><span class="chip ca">add to cart 180 days</span><span class="chip ca">add payment info 180 day</span><span class="chip ca">view content</span></div></td>
+<td class="num" data-l="花費">NT$7,661</td><td class="num" data-l="購買">4</td><td class="num" data-l="ROAS"><span class="r bad">0.64</span></td><td class="num" data-l="每次購買成本">NT$1,915</td><td class="num" data-l="點擊率">0.66%</td></tr>
+<tr class="off"><td class="nm"><div class="an">影片觀看95% - 複本 - 複本 - 複本 - 複本 - 複本</div><div class="sub"><span class="st off">已暫停</span><span class="tag">再行銷</span>目標：購買｜1 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip ca">影片觀看95%</span><span class="chip ca">類似廣告受眾 (1% to 3%) - 影片觀看95%</span></div></td>
+<td class="num" data-l="花費">NT$7,509</td><td class="num" data-l="購買">6</td><td class="num" data-l="ROAS"><span class="r bad">0.93</span></td><td class="num" data-l="每次購買成本">NT$1,252</td><td class="num" data-l="點擊率">0.79%</td></tr>
+<tr class="off"><td class="nm"><div class="an">adv</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">廣泛</span>目標：購買｜14 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> US、MO、MY、CA、SG、HK、TW</div><div class="chips"><span class="chip ex">排除：排除60 天購買</span><span class="chip ex">排除：排除90 天</span><span class="chip ex">排除：visit 180</span></div></td>
+<td class="num" data-l="花費">NT$7,302</td><td class="num" data-l="購買">8</td><td class="num" data-l="ROAS"><span class="r mid">1.21</span></td><td class="num" data-l="每次購買成本">NT$913</td><td class="num" data-l="點擊率">2.31%</td></tr>
+<tr class="off"><td class="nm"><div class="an">影片觀看95% -  - 測試連結</div><div class="sub"><span class="st off">已暫停</span><span class="tag">再行銷</span>目標：購買｜4 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip ca">影片觀看95%</span><span class="chip ca">類似廣告受眾 (1% to 3%) - 影片觀看95%</span></div></td>
+<td class="num" data-l="花費">NT$7,132</td><td class="num" data-l="購買">1</td><td class="num" data-l="ROAS"><span class="r bad">0.14</span></td><td class="num" data-l="每次購買成本">NT$7,132</td><td class="num" data-l="點擊率">1.10%</td></tr>
+<tr class="off"><td class="nm"><div class="an">ai 新客人 - 複本 - 複本 - 複本 - 複本</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">廣泛</span>目標：購買｜4 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、SG、HK、TW</div><div class="chips"><span class="muted">無（交給系統找人）</span></div></td>
+<td class="num" data-l="花費">NT$6,874</td><td class="num" data-l="購買">6</td><td class="num" data-l="ROAS"><span class="r bad">0.96</span></td><td class="num" data-l="每次購買成本">NT$1,146</td><td class="num" data-l="點擊率">1.12%</td></tr>
+<tr class="off"><td class="nm"><div class="an">ai 新客人 - 複本 - 複本 - 複本</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">廣泛</span>目標：購買｜1 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="muted">無（交給系統找人）</span></div></td>
+<td class="num" data-l="花費">NT$6,343</td><td class="num" data-l="購買">4</td><td class="num" data-l="ROAS"><span class="r bad">0.85</span></td><td class="num" data-l="每次購買成本">NT$1,586</td><td class="num" data-l="點擊率">0.95%</td></tr>
+<tr class="off"><td class="nm"><div class="an">氣味 - 複本</div><div class="sub"><span class="st off">已暫停</span><span class="tag">興趣</span>目標：購買｜4 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 23–45</div><div><b>性別</b> 不限｜<b>地區</b> SG、TW</div><div class="chips"><span class="chip">Fragrance oil</span><span class="chip">氣味</span><span class="chip ex">排除：煦暖曆IG互動7D~1Y</span><span class="chip ex">排除：排除90 天</span></div></td>
+<td class="num" data-l="花費">NT$5,704</td><td class="num" data-l="購買">4</td><td class="num" data-l="ROAS"><span class="r bad">0.76</span></td><td class="num" data-l="每次購買成本">NT$1,426</td><td class="num" data-l="點擊率">1.11%</td></tr>
+<tr class="off"><td class="nm"><div class="an">影片觀看95% - 複本 - 複本 - 複本 - 複本</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">再行銷</span>目標：購買｜3 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、SG、HK、TW</div><div class="chips"><span class="chip ca">影片觀看95%</span><span class="chip ca">類似廣告受眾 (1% to 3%) - 影片觀看95%</span></div></td>
+<td class="num" data-l="花費">NT$5,220</td><td class="num" data-l="購買">3</td><td class="num" data-l="ROAS"><span class="r bad">0.70</span></td><td class="num" data-l="每次購買成本">NT$1,740</td><td class="num" data-l="點擊率">0.78%</td></tr>
+<tr class="off"><td class="nm"><div class="an">影片觀看95% - 複本 - 複本 - 複本 - 複本</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">再行銷</span>目標：購買｜1 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip ca">影片觀看95%</span><span class="chip ca">類似廣告受眾 (1% to 3%) - 影片觀看95%</span></div></td>
+<td class="num" data-l="花費">NT$4,952</td><td class="num" data-l="購買">3</td><td class="num" data-l="ROAS"><span class="r bad">0.97</span></td><td class="num" data-l="每次購買成本">NT$1,651</td><td class="num" data-l="點擊率">0.54%</td></tr>
+<tr class="off"><td class="nm"><div class="an">綜藝節目 (表演藝術)</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">興趣</span>目標：購買｜1 個廣告</div><div class="flag">⚠ 名稱含「排除」的自訂受眾放在『包含』欄位，不是排除，請確認</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、MY、HK、TW</div><div class="chips"><span class="chip">電視遊戲節目 (電視節目)</span><span class="chip">綜藝節目 (表演藝術)</span><span class="chip">真人實境秀（電影和電視）</span><span class="chip">韓國電視劇（電視節目）</span><span class="chip">YouTube（串流服務）</span><span class="chip ca">排除purchase</span></div></td>
+<td class="num" data-l="花費">NT$4,763</td><td class="num" data-l="購買">0</td><td class="num" data-l="ROAS"><span class="r bad">0.00</span></td><td class="num" data-l="每次購買成本">—</td><td class="num" data-l="點擊率">0.32%</td></tr>
+<tr class="off"><td class="nm"><div class="an">Instagram（社群媒體） - 複本</div><div class="sub"><span class="st off">已暫停</span><span class="tag">興趣</span>目標：購買｜3 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip">Netflix（串流服務）</span><span class="chip">Instagram（社群媒體）</span><span class="chip">YouTube（串流服務）</span></div></td>
+<td class="num" data-l="花費">NT$4,741</td><td class="num" data-l="購買">4</td><td class="num" data-l="ROAS"><span class="r bad">0.95</span></td><td class="num" data-l="每次購買成本">NT$1,185</td><td class="num" data-l="點擊率">1.58%</td></tr>
+<tr class="off"><td class="nm"><div class="an">使用 Facebook 的管道（行動裝置）：所有行動裝置</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">興趣</span>目標：購買｜3 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip">Facebook access (mobile): all mobile devices</span><span class="chip">Facebook access (mobile): Apple (iOS) devices</span></div></td>
+<td class="num" data-l="花費">NT$4,676</td><td class="num" data-l="購買">5</td><td class="num" data-l="ROAS"><span class="r bad">0.94</span></td><td class="num" data-l="每次購買成本">NT$935</td><td class="num" data-l="點擊率">1.39%</td></tr>
+<tr class="off"><td class="nm"><div class="an">adv</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">廣泛</span>目標：購買｜3 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+</div><div><b>性別</b> 不限｜<b>地區</b> MO、SG、HK、TW</div><div class="chips"><span class="chip ex">排除：煦暖曆已購買_1M</span><span class="chip ex">排除：page view 180 days</span><span class="chip ex">排除：排除60 天購買</span></div></td>
+<td class="num" data-l="花費">NT$4,197</td><td class="num" data-l="購買">2</td><td class="num" data-l="ROAS"><span class="r mid">1.32</span></td><td class="num" data-l="每次購買成本">NT$2,098</td><td class="num" data-l="點擊率">0.56%</td></tr>
+<tr class="off"><td class="nm"><div class="an">類似廣告受眾 (TW, 1% to 5%) - 語錄卡_VC_30days - 複本</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">再行銷</span>目標：購買｜1 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、MY、HK、TW</div><div class="chips"><span class="chip ca">類似廣告受眾 (TW, 3%) - 2025 煦暖曆官網｜CyberBiz - Website using Purchase</span><span class="chip ca">類似廣告受眾 (TW, 3%) - 2026 煦暖曆官網｜CyberBiz - Website using Purchase</span><span class="chip ca">類似廣告受眾 (TW, 1% to 5%) - 語錄卡_VC_30days</span><span class="chip ca">類似廣告受眾 (1%) - v</span><span class="chip ca">類似廣告受眾 (2% to 3%) - v</span><span class="chip ca">video view 75%</span><span class="chip ca">影片觀看95%</span><span class="chip ca">類似廣告受眾 (1%) - view content</span><span class="chip ca">類似廣告受眾 (4% to 5%) - view content</span></div></td>
+<td class="num" data-l="花費">NT$4,135</td><td class="num" data-l="購買">4</td><td class="num" data-l="ROAS"><span class="r mid">1.61</span></td><td class="num" data-l="每次購買成本">NT$1,034</td><td class="num" data-l="點擊率">0.80%</td></tr>
+<tr class="off"><td class="nm"><div class="an">adv</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">廣泛</span>目標：購買｜8 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+</div><div><b>性別</b> 0｜<b>地區</b> TW</div><div class="chips"><span class="chip ex">排除：排除90 天</span><span class="chip ex">排除：官網顧客_B_送禮型一次買2本以上_近60天_1127</span><span class="chip ex">排除：官網顧客_C_高價值消費2000以上或回購_近60天_1127</span></div></td>
+<td class="num" data-l="花費">NT$4,044</td><td class="num" data-l="購買">2</td><td class="num" data-l="ROAS"><span class="r bad">0.49</span></td><td class="num" data-l="每次購買成本">NT$2,022</td><td class="num" data-l="點擊率">0.94%</td></tr>
+<tr class="off"><td class="nm"><div class="an">ig 365互動貼文 - 複本 - 複本</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">再行銷</span>目標：購買｜5 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip ca">ig 365互動貼文</span><span class="chip ca">facebook 曾與你的粉絲專頁互動的用戶</span><span class="chip ca">曾和任何貼文或廣告有互動的用戶ins</span><span class="chip ca">類似廣告受眾 (1% to 2%) - 曾和任何貼文或廣告有互動的用戶ins</span><span class="chip ca">類似廣告受眾 (2% to 3%) - 曾和任何貼文或廣告有互動的用戶ins</span></div></td>
+<td class="num" data-l="花費">NT$3,942</td><td class="num" data-l="購買">2</td><td class="num" data-l="ROAS"><span class="r bad">0.66</span></td><td class="num" data-l="每次購買成本">NT$1,971</td><td class="num" data-l="點擊率">0.96%</td></tr>
+<tr class="off"><td class="nm"><div class="an">ig 365互動貼文 -  - 測試連結</div><div class="sub"><span class="st off">已暫停</span><span class="tag">再行銷</span>目標：購買｜4 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip ca">ig 365互動貼文</span><span class="chip ca">facebook 曾與你的粉絲專頁互動的用戶</span><span class="chip ca">曾和任何貼文或廣告有互動的用戶ins</span><span class="chip ca">類似廣告受眾 (1% to 2%) - 曾和任何貼文或廣告有互動的用戶ins</span><span class="chip ca">類似廣告受眾 (2% to 3%) - 曾和任何貼文或廣告有互動的用戶ins</span></div></td>
+<td class="num" data-l="花費">NT$3,891</td><td class="num" data-l="購買">1</td><td class="num" data-l="ROAS"><span class="r bad">0.26</span></td><td class="num" data-l="每次購買成本">NT$3,891</td><td class="num" data-l="點擊率">1.10%</td></tr>
+<tr class="off"><td class="nm"><div class="an">動漫粉絲團（次文化）</div><div class="sub"><span class="st off">已暫停</span><span class="tag">興趣</span>目標：購買｜3 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、MY、SG、HK、TW</div><div class="chips"><span class="chip">動漫粉絲團（次文化）</span><span class="chip">動漫電影 (電影)</span><span class="chip ex">排除：排除90 天</span><span class="chip ex">排除：官網顧客_B_送禮型一次買2本以上_近60天_1127</span><span class="chip ex">排除：官網顧客_C_高價值消費2000以上或回購_近60天_1127</span></div></td>
+<td class="num" data-l="花費">NT$3,834</td><td class="num" data-l="購買">0</td><td class="num" data-l="ROAS"><span class="r bad">0.00</span></td><td class="num" data-l="每次購買成本">—</td><td class="num" data-l="點擊率">1.25%</td></tr>
+<tr class="off"><td class="nm"><div class="an">韓國流行音樂（音樂）</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">興趣</span>目標：購買｜3 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip">JYP娛樂</span><span class="chip">少女時代</span><span class="chip">SM娛樂</span><span class="chip">IU</span><span class="chip">韓國流行音樂（音樂）</span><span class="chip">韓國電視劇（電視節目）</span><span class="chip">YG娛樂</span><span class="chip">Korean pop idol</span></div></td>
+<td class="num" data-l="花費">NT$3,205</td><td class="num" data-l="購買">0</td><td class="num" data-l="ROAS"><span class="r bad">0.00</span></td><td class="num" data-l="每次購買成本">—</td><td class="num" data-l="點擊率">1.00%</td></tr>
+<tr class="off"><td class="nm"><div class="an">女性-幽默 (喜劇)</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">興趣</span>目標：購買｜3 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+</div><div><b>性別</b> 女｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip">笑話</span><span class="chip">幽默 (喜劇)</span><span class="chip ex">排除：2026煦暖曆系列購買名單</span><span class="chip ex">排除：60天排除</span><span class="chip ex">排除：排除60 天購買</span><span class="chip ex">排除：官網顧客_B_送禮型一次買2本以上_近60天_1127</span><span class="chip ex">排除：官網顧客_C_高價值消費2000以上或回購_近60天_1127</span></div></td>
+<td class="num" data-l="花費">NT$3,025</td><td class="num" data-l="購買">1</td><td class="num" data-l="ROAS"><span class="r bad">0.63</span></td><td class="num" data-l="每次購買成本">NT$3,025</td><td class="num" data-l="點擊率">0.79%</td></tr>
+<tr class="off"><td class="nm"><div class="an">影片觀看95%</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">再行銷</span>目標：購買｜1 個廣告</div><div class="flag">⚠ 名稱含「排除」的自訂受眾放在『包含』欄位，不是排除，請確認</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、MY、HK、TW</div><div class="chips"><span class="chip ca">排除purchase</span><span class="chip ca">影片觀看95%</span><span class="chip ca">類似廣告受眾 (1% to 3%) - 影片觀看95%</span><span class="chip ca">已到訪180 天</span></div></td>
+<td class="num" data-l="花費">NT$2,892</td><td class="num" data-l="購買">0</td><td class="num" data-l="ROAS"><span class="r bad">0.00</span></td><td class="num" data-l="每次購買成本">—</td><td class="num" data-l="點擊率">0.55%</td></tr>
+<tr class="off"><td class="nm"><div class="an">ig 365互動貼文 -  - 測試連結 - 複本</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">再行銷</span>目標：購買｜3 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> SG、HK、TW</div><div class="chips"><span class="chip ca">ig 365互動貼文</span><span class="chip ca">facebook 曾與你的粉絲專頁互動的用戶</span><span class="chip ca">曾和任何貼文或廣告有互動的用戶ins</span><span class="chip ca">類似廣告受眾 (1% to 2%) - 曾和任何貼文或廣告有互動的用戶ins</span><span class="chip ca">類似廣告受眾 (2% to 3%) - 曾和任何貼文或廣告有互動的用戶ins</span></div></td>
+<td class="num" data-l="花費">NT$2,799</td><td class="num" data-l="購買">2</td><td class="num" data-l="ROAS"><span class="r mid">1.73</span></td><td class="num" data-l="每次購買成本">NT$1,400</td><td class="num" data-l="點擊率">0.96%</td></tr>
+<tr class="off"><td class="nm"><div class="an">文具（辦公室用品）</div><div class="sub"><span class="st off">已暫停</span><span class="tag">興趣</span>目標：購買｜1 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、MY、SG、HK、TW</div><div class="chips"><span class="chip">文具（辦公室用品）</span><span class="chip">筆</span><span class="chip">鉛筆</span><span class="chip">筆記本</span><span class="chip">日記</span></div></td>
+<td class="num" data-l="花費">NT$2,413</td><td class="num" data-l="購買">1</td><td class="num" data-l="ROAS"><span class="r bad">0.41</span></td><td class="num" data-l="每次購買成本">NT$2,413</td><td class="num" data-l="點擊率">1.79%</td></tr>
+<tr class="off"><td class="nm"><div class="an">1103 71折幹話已追蹤用戶ＩＧ - 複本</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">再行銷</span>目標：購買｜2 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> SG、HK、TW</div><div class="chips"><span class="chip ca">v</span><span class="chip ca">已追蹤用戶ＩＧ</span><span class="chip ca">曾和任何貼文或廣告有互動的用戶ins</span></div></td>
+<td class="num" data-l="花費">NT$2,315</td><td class="num" data-l="購買">1</td><td class="num" data-l="ROAS"><span class="r bad">0.83</span></td><td class="num" data-l="每次購買成本">NT$2,315</td><td class="num" data-l="點擊率">0.96%</td></tr>
+<tr class="off"><td class="nm"><div class="an">韓國流行音樂（音樂） - 複本</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">廣泛</span>目標：購買｜1 個廣告</div><div class="flag">⚠ 名稱看起來是興趣受眾，但實際沒有設定任何興趣（等於廣泛受眾）</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> TW</div><div class="chips"><span class="chip ex">排除：排除60 天購買</span><span class="chip ex">排除：排除90 天</span></div></td>
+<td class="num" data-l="花費">NT$2,253</td><td class="num" data-l="購買">1</td><td class="num" data-l="ROAS"><span class="r bad">0.76</span></td><td class="num" data-l="每次購買成本">NT$2,253</td><td class="num" data-l="點擊率">0.85%</td></tr>
+<tr class="off"><td class="nm"><div class="an">影片觀看95% - 複本 - 複本</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">再行銷</span>目標：瀏覽內容｜1 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip ca">影片觀看95%</span><span class="chip ca">類似廣告受眾 (1% to 3%) - 影片觀看95%</span></div></td>
+<td class="num" data-l="花費">NT$1,983</td><td class="num" data-l="購買">0</td><td class="num" data-l="ROAS"><span class="r na">0.00</span></td><td class="num" data-l="每次購買成本">—</td><td class="num" data-l="點擊率">0.90%</td></tr>
+<tr class="off"><td class="nm"><div class="an">ios</div><div class="sub"><span class="st off">已暫停</span><span class="tag">廣泛</span>目標：購買｜3 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+</div><div><b>性別</b> 0｜<b>地區</b> MO、MY、SG、HK、TW</div><div class="chips"><span class="chip ex">排除：排除90 天</span><span class="chip ex">排除：官網顧客_B_送禮型一次買2本以上_近60天_1127</span><span class="chip ex">排除：官網顧客_C_高價值消費2000以上或回購_近60天_1127</span></div></td>
+<td class="num" data-l="花費">NT$1,641</td><td class="num" data-l="購買">2</td><td class="num" data-l="ROAS"><span class="r mid">1.22</span></td><td class="num" data-l="每次購買成本">NT$820</td><td class="num" data-l="點擊率">1.23%</td></tr>
+<tr class="off"><td class="nm"><div class="an">韓國流行音樂（音樂）</div><div class="sub"><span class="st off">已暫停</span><span class="tag">興趣</span>目標：購買｜2 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip">Big Bang（南韓音樂團體）</span><span class="chip">韓國流行音樂（音樂）</span><span class="chip">韓國電視劇（電視節目）</span><span class="chip">Korean pop idol</span><span class="chip ex">排除：排除60 天購買</span><span class="chip ex">排除：排除90 天</span><span class="chip ex">排除：visit 180</span></div></td>
+<td class="num" data-l="花費">NT$1,451</td><td class="num" data-l="購買">1</td><td class="num" data-l="ROAS"><span class="r bad">0.69</span></td><td class="num" data-l="每次購買成本">NT$1,451</td><td class="num" data-l="點擊率">1.03%</td></tr>
+<tr class="off"><td class="nm"><div class="an">ig 365互動貼文 -排除</div><div class="sub"><span class="st off">已暫停</span><span class="tag">再行銷</span>目標：購買｜1 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip ca">ig 365互動貼文</span><span class="chip ca">facebook 曾與你的粉絲專頁互動的用戶</span><span class="chip ca">曾和任何貼文或廣告有互動的用戶ins</span><span class="chip ca">類似廣告受眾 (1% to 2%) - 曾和任何貼文或廣告有互動的用戶ins</span><span class="chip ca">類似廣告受眾 (2% to 3%) - 曾和任何貼文或廣告有互動的用戶ins</span><span class="chip ex">排除：排除90 天</span><span class="chip ex">排除：官網顧客_B_送禮型一次買2本以上_近60天_1127</span><span class="chip ex">排除：官網顧客_C_高價值消費2000以上或回購_近60天_1127</span></div></td>
+<td class="num" data-l="花費">NT$1,438</td><td class="num" data-l="購買">2</td><td class="num" data-l="ROAS"><span class="r mid">1.39</span></td><td class="num" data-l="每次購買成本">NT$719</td><td class="num" data-l="點擊率">0.94%</td></tr>
+<tr class="off"><td class="nm"><div class="an">影片觀看95%</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">再行銷</span>目標：購買｜2 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> TW</div><div class="chips"><span class="chip ca">video view 75%</span><span class="chip ca">影片觀看95%</span></div></td>
+<td class="num" data-l="花費">NT$1,323</td><td class="num" data-l="購買">1</td><td class="num" data-l="ROAS"><span class="r mid">1.20</span></td><td class="num" data-l="每次購買成本">NT$1,323</td><td class="num" data-l="點擊率">1.09%</td></tr>
+<tr class="off"><td class="nm"><div class="an">語錄｜語錄卡VC30D+3%LAL&amp;VC1-5%｜ROAS2 - 複本</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">廣泛</span>目標：購買｜2 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+</div><div><b>性別</b> 不限｜<b>地區</b> MO、SG、HK、TW</div><div class="chips"><span class="muted">無（交給系統找人）</span></div></td>
+<td class="num" data-l="花費">NT$1,255</td><td class="num" data-l="購買">1</td><td class="num" data-l="ROAS"><span class="r mid">1.51</span></td><td class="num" data-l="每次購買成本">NT$1,255</td><td class="num" data-l="點擊率">0.92%</td></tr>
+<tr class="off"><td class="nm"><div class="an">禮物（社會觀念）</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">興趣</span>目標：購買｜4 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip">禮物（社會觀念）</span><span class="chip">禮品店 (購物)</span><span class="chip">生日（活動）</span><span class="chip">網路購物（零售）</span><span class="chip">Upcoming birthday</span></div></td>
+<td class="num" data-l="花費">NT$1,221</td><td class="num" data-l="購買">0</td><td class="num" data-l="ROAS"><span class="r bad">0.00</span></td><td class="num" data-l="每次購買成本">—</td><td class="num" data-l="點擊率">1.38%</td></tr>
+<tr class="off"><td class="nm"><div class="an">新客人 -近期壽星</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">興趣</span>目標：購買｜1 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip">禮物（社會觀念）</span><span class="chip">禮品店 (購物)</span><span class="chip">生日（活動）</span><span class="chip">Upcoming birthday</span></div></td>
+<td class="num" data-l="花費">NT$1,080</td><td class="num" data-l="購買">1</td><td class="num" data-l="ROAS"><span class="r mid">1.77</span></td><td class="num" data-l="每次購買成本">NT$1,080</td><td class="num" data-l="點擊率">0.47%</td></tr>
+<tr class="off"><td class="nm"><div class="an">ai - 複本 - 複本</div><div class="sub"><span class="st off">已暫停</span><span class="tag">廣泛</span>目標：購買｜3 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> TW</div><div class="chips"><span class="muted">無（交給系統找人）</span></div></td>
+<td class="num" data-l="花費">NT$925</td><td class="num" data-l="購買">0</td><td class="num" data-l="ROAS"><span class="r bad">0.00</span></td><td class="num" data-l="每次購買成本">—</td><td class="num" data-l="點擊率">0.97%</td></tr>
+<tr class="off"><td class="nm"><div class="an">0826_超早鳥即將結束煦暖曆-生活品質（心理學） - 複本 - 複本</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">廣泛</span>目標：購買｜1 個廣告</div><div class="flag">⚠ 名稱看起來是興趣受眾，但實際沒有設定任何興趣（等於廣泛受眾）</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、MY、SG、HK、TW</div><div class="chips"><span class="muted">無（交給系統找人）</span></div></td>
+<td class="num" data-l="花費">NT$921</td><td class="num" data-l="購買">0</td><td class="num" data-l="ROAS"><span class="r bad">0.00</span></td><td class="num" data-l="每次購買成本">—</td><td class="num" data-l="點擊率">0.42%</td></tr>
+<tr class="off"><td class="nm"><div class="an">0826_超早鳥即將結束日日法華 35-65 - 複本</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">廣泛</span>目標：購買｜3 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、SG、HK、TW</div><div class="chips"><span class="muted">無（交給系統找人）</span></div></td>
+<td class="num" data-l="花費">NT$916</td><td class="num" data-l="購買">2</td><td class="num" data-l="ROAS"><span class="r good">2.18</span></td><td class="num" data-l="每次購買成本">NT$458</td><td class="num" data-l="點擊率">2.62%</td></tr>
+<tr class="off"><td class="nm"><div class="an">Garena</div><div class="sub"><span class="st off">已暫停</span><span class="tag">興趣</span>目標：購買｜2 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、MY、SG、HK、TW</div><div class="chips"><span class="chip">PlayStation（遊戲機）</span><span class="chip">Garena</span><span class="chip">Steam</span><span class="chip ex">排除：排除90 天</span><span class="chip ex">排除：官網顧客_B_送禮型一次買2本以上_近60天_1127</span><span class="chip ex">排除：官網顧客_C_高價值消費2000以上或回購_近60天_1127</span></div></td>
+<td class="num" data-l="花費">NT$860</td><td class="num" data-l="購買">0</td><td class="num" data-l="ROAS"><span class="r bad">0.00</span></td><td class="num" data-l="每次購買成本">—</td><td class="num" data-l="點擊率">1.09%</td></tr>
+<tr class="off"><td class="nm"><div class="an">0826_超早鳥即將結束煦暖曆-近期壽星</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">興趣</span>目標：購買｜1 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、MY、SG、HK、TW</div><div class="chips"><span class="chip">Upcoming birthday</span><span class="chip">Birthday in December</span><span class="chip">Birthday in November</span></div></td>
+<td class="num" data-l="花費">NT$810</td><td class="num" data-l="購買">1</td><td class="num" data-l="ROAS"><span class="r mid">1.23</span></td><td class="num" data-l="每次購買成本">NT$810</td><td class="num" data-l="點擊率">1.07%</td></tr>
+<tr class="off"><td class="nm"><div class="an">adv - taiwan only</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">廣泛</span>目標：購買｜4 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> TW</div><div class="chips"><span class="chip ex">排除：影片觀看95%</span><span class="chip ex">排除：排除60 天購買</span><span class="chip ex">排除：排除90 天</span><span class="chip ex">排除：visit 180</span></div></td>
+<td class="num" data-l="花費">NT$798</td><td class="num" data-l="購買">0</td><td class="num" data-l="ROAS"><span class="r bad">0.00</span></td><td class="num" data-l="每次購買成本">—</td><td class="num" data-l="點擊率">0.69%</td></tr>
+<tr class="off"><td class="nm"><div class="an">單身</div><div class="sub"><span class="st off">已暫停</span><span class="tag">興趣</span>目標：購買｜3 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> HK、TW</div><div class="chips"><span class="chip">感情狀態：單身</span><span class="chip">感情狀態：有民事結合</span><span class="chip ex">排除：排除60 天購買</span><span class="chip ex">排除：排除90 天</span><span class="chip ex">排除：visit 180</span></div></td>
+<td class="num" data-l="花費">NT$753</td><td class="num" data-l="購買">0</td><td class="num" data-l="ROAS"><span class="r bad">0.00</span></td><td class="num" data-l="每次購買成本">—</td><td class="num" data-l="點擊率">0.54%</td></tr>
+<tr class="off"><td class="nm"><div class="an">0826_超早鳥即將結束日日法華 中華文化 - 複本</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">興趣</span>目標：購買｜2 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、SG、HK、TW</div><div class="chips"><span class="chip">中華文化</span></div></td>
+<td class="num" data-l="花費">NT$746</td><td class="num" data-l="購買">1</td><td class="num" data-l="ROAS"><span class="r bad">0.00</span></td><td class="num" data-l="每次購買成本">NT$746</td><td class="num" data-l="點擊率">1.34%</td></tr>
+<tr class="off"><td class="nm"><div class="an">0826_超早鳥即將結束-幽默 (喜劇)</div><div class="sub"><span class="st off">已暫停</span><span class="tag">興趣</span>目標：購買｜6 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> TW</div><div class="chips"><span class="chip">Funny Videos</span><span class="chip">爆紅影片 (網路影片)</span><span class="chip">幽默 (喜劇)</span></div></td>
+<td class="num" data-l="花費">NT$673</td><td class="num" data-l="購買">1</td><td class="num" data-l="ROAS"><span class="r mid">1.48</span></td><td class="num" data-l="每次購買成本">NT$673</td><td class="num" data-l="點擊率">1.01%</td></tr>
+<tr class="off"><td class="nm"><div class="an">ai</div><div class="sub"><span class="st off">已暫停</span><span class="tag">廣泛</span>目標：購買｜3 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> TW</div><div class="chips"><span class="muted">無（交給系統找人）</span></div></td>
+<td class="num" data-l="花費">NT$589</td><td class="num" data-l="購買">0</td><td class="num" data-l="ROAS"><span class="r bad">0.00</span></td><td class="num" data-l="每次購買成本">—</td><td class="num" data-l="點擊率">0.74%</td></tr>
+<tr class="off"><td class="nm"><div class="an">0826_超早鳥即將結束日日法華 ig 365互動貼文 - 複本</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">再行銷</span>目標：購買｜3 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、SG、HK、TW</div><div class="chips"><span class="chip ca">煦暖曆IG互動7D~1Y</span><span class="chip ca">煦暖曆FB互動7D-1Y</span><span class="chip ca">ig 365互動貼文</span><span class="chip ca">已追蹤用戶ＩＧ</span><span class="chip ca">曾和任何貼文或廣告有互動的用戶ins</span></div></td>
+<td class="num" data-l="花費">NT$484</td><td class="num" data-l="購買">0</td><td class="num" data-l="ROAS"><span class="r na">0.00</span></td><td class="num" data-l="每次購買成本">—</td><td class="num" data-l="點擊率">1.28%</td></tr>
+<tr class="off"><td class="nm"><div class="an">曾經互動的消費者</div><div class="sub"><span class="st off">已暫停</span><span class="tag">興趣</span>目標：購買｜1 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+</div><div><b>性別</b> 不限｜<b>地區</b> MO、SG、HK、TW</div><div class="chips"><span class="chip">Engaged Shoppers</span></div></td>
+<td class="num" data-l="花費">NT$477</td><td class="num" data-l="購買">0</td><td class="num" data-l="ROAS"><span class="r na">0.00</span></td><td class="num" data-l="每次購買成本">—</td><td class="num" data-l="點擊率">0.61%</td></tr>
+<tr class="off"><td class="nm"><div class="an">Air freshener</div><div class="sub"><span class="st off">已暫停</span><span class="tag">興趣</span>目標：購買｜2 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 23–45</div><div><b>性別</b> 不限｜<b>地區</b> SG、TW</div><div class="chips"><span class="chip">Fragrance oil</span><span class="chip">體香劑</span><span class="chip">Febreze</span><span class="chip">Air freshener</span><span class="chip ex">排除：煦暖曆IG互動7D~1Y</span><span class="chip ex">排除：排除90 天</span></div></td>
+<td class="num" data-l="花費">NT$268</td><td class="num" data-l="購買">0</td><td class="num" data-l="ROAS"><span class="r na">0.00</span></td><td class="num" data-l="每次購買成本">—</td><td class="num" data-l="點擊率">1.40%</td></tr>
+<tr class="off"><td class="nm"><div class="an">自我意識（心理學）</div><div class="sub"><span class="st off">已暫停</span><span class="tag">興趣</span>目標：購買｜1 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+</div><div><b>性別</b> 不限｜<b>地區</b> MO、SG、HK、TW</div><div class="chips"><span class="chip">自我意識（心理學）</span><span class="chip">生活品質（心理學）</span><span class="chip">寵愛自己（心理學）</span><span class="chip">自信（情感）</span></div></td>
+<td class="num" data-l="花費">NT$201</td><td class="num" data-l="購買">0</td><td class="num" data-l="ROAS"><span class="r na">0.00</span></td><td class="num" data-l="每次購買成本">—</td><td class="num" data-l="點擊率">1.34%</td></tr>
+<tr class="off"><td class="nm"><div class="an">煦暖曆全系列｜25-40女 AI+｜轉換動作Pur - 複本</div><div class="sub"><span class="st off">已暫停</span><span class="tag">廣泛</span>目標：購買｜2 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 女｜<b>地區</b> TW</div><div class="chips"><span class="muted">無（交給系統找人）</span></div></td>
+<td class="num" data-l="花費">NT$190</td><td class="num" data-l="購買">0</td><td class="num" data-l="ROAS"><span class="r na">0.00</span></td><td class="num" data-l="每次購買成本">—</td><td class="num" data-l="點擊率">2.03%</td></tr>
+<tr class="off"><td class="nm"><div class="an">0826_超早鳥即將結束-煦暖曆煦暖曆instagram view 365 - 複本</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">再行銷</span>目標：購買｜3 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、MY、SG、HK、TW</div><div class="chips"><span class="chip ca">instagram view  365</span><span class="chip ca">已追蹤用戶ＩＧ</span><span class="chip ca">曾和任何貼文或廣告有互動的用戶ins</span></div></td>
+<td class="num" data-l="花費">NT$146</td><td class="num" data-l="購買">0</td><td class="num" data-l="ROAS"><span class="r na">0.00</span></td><td class="num" data-l="每次購買成本">—</td><td class="num" data-l="點擊率">1.48%</td></tr>
+<tr class="off"><td class="nm"><div class="an">0826_超早鳥即將結束煦暖曆-Instagram（社群媒體） - 複本</div><div class="sub"><span class="st off">活動已暫停</span><span class="tag">興趣</span>目標：購買｜2 個廣告</div></td>
+<td class="set"><div><b>年齡</b> 18–65+ <span class="adv">Advantage+ 建議值</span></div><div><b>性別</b> 不限｜<b>地區</b> MO、MY、SG、HK、TW</div><div class="chips"><span class="chip">Netflix（串流服務）</span><span class="chip">Instagram（社群媒體）</span><span class="chip">YouTube（串流服務）</span></div></td>
+<td class="num" data-l="花費">NT$12</td><td class="num" data-l="購買">0</td><td class="num" data-l="ROAS"><span class="r na">0.00</span></td><td class="num" data-l="每次購買成本">—</td><td class="num" data-l="點擊率">0.00%</td></tr></tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="h-cre" style="display:flex;flex-direction:column;gap:16px">
+  <div class="sec-h"><h2 id="h-cre">素材分析</h2><span class="n">依素材名稱合併（去掉「複本」）｜依花費排序｜以貼文圖片為準</span></div>
+  <p class="note">素材名稱常和實際內容不同，判斷請以圖片為準；影片顯示的是封面畫面。右下角是該素材合併後的 ROAS。</p>
+  <div class="grid"><article class="cr on"><div class="ph"><img src="img/120250647126980545.jpg" alt="11.20_日日法華_Bread開箱_墨黑燙金底bar.mp4 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big good">ROAS 2.18</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">—｜影片</div><div class="ck">11.20_日日法華_Bread開箱_墨黑燙金底bar.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$96,541</dd></div><div><dt>購買</dt><dd>138</dd></div><div><dt>每次購買成本</dt><dd>NT$700</dd></div><div><dt>點擊率</dt><dd>1.39%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1483070273978721" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120250573065380545.jpg" alt="105.gif 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big mid">ROAS 1.51</span></div>
+<div class="cb"><div class="tr flat">▬ 持平 -7%（上一個 7 天 1.61）</div><div class="pd">—｜圖片／分享</div><div class="ck">105.gif</div>
+<dl><div><dt>花費</dt><dd>NT$70,702</dd></div><div><dt>購買</dt><dd>79</dd></div><div><dt>每次購買成本</dt><dd>NT$895</dd></div><div><dt>點擊率</dt><dd>0.93%</dd></div></dl>
+<div class="cf">出現在 4 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1477858237833258" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120250647206350545.jpg" alt="stationerynichijyou 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big mid">ROAS 1.61</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">stationerynichijyou</div>
+<dl><div><dt>花費</dt><dd>NT$87,653</dd></div><div><dt>購買</dt><dd>111</dd></div><div><dt>每次購買成本</dt><dd>NT$790</dd></div><div><dt>點擊率</dt><dd>1.55%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/105772901947694/posts/1866052808019807" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120249519655900545.jpg" alt="九月煦暖曆手帳 早鳥倒數-日記 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big good">ROAS 2.04</span></div>
+<div class="cb"><div class="tr up">▲ 上升 +17%（上一個 7 天 1.74）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">九月煦暖曆手帳 早鳥倒數-日記</div>
+<dl><div><dt>花費</dt><dd>NT$50,777</dd></div><div><dt>購買</dt><dd>89</dd></div><div><dt>每次購買成本</dt><dd>NT$571</dd></div><div><dt>點擊率</dt><dd>1.03%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1410680757884340" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250646961940545.jpg" alt="手帳_寧剪約自己見面_丁法月計劃開場v4_1201.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big mid">ROAS 1.69</span></div>
+<div class="cb"><div class="tr up">▲ 上升 +192%（上一個 7 天 0.58）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">手帳_寧剪約自己見面_丁法月計劃開場v4_1201.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$68,448</dd></div><div><dt>購買</dt><dd>100</dd></div><div><dt>每次購買成本</dt><dd>NT$684</dd></div><div><dt>點擊率</dt><dd>1.23%</dd></div></dl>
+<div class="cf">出現在 4 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1483037740648641" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120250465286800545.jpg" alt="手帳_聖誕現貨_寧剪沈盈利_丁法字卡v4_1202.mp4 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big mid">ROAS 1.21</span></div>
+<div class="cb"><div class="tr up">▲ 上升 +13%（上一個 7 天 1.07）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">手帳_聖誕現貨_寧剪沈盈利_丁法字卡v4_1202.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$35,555</dd></div><div><dt>購買</dt><dd>35</dd></div><div><dt>每次購買成本</dt><dd>NT$1,016</dd></div><div><dt>點擊率</dt><dd>1.41%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1470274121925003" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120248847645380545.jpg" alt="0826_超早鳥即將結束-煦暖曆6 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big good">ROAS 2.23</span></div>
+<div class="cb"><div class="tr up">▲ 上升 +12%（上一個 7 天 1.99）</div><div class="pd">煦暖曆／手帳｜圖片／分享</div><div class="ck">0826_超早鳥即將結束-煦暖曆6</div>
+<dl><div><dt>花費</dt><dd>NT$46,595</dd></div><div><dt>購買</dt><dd>77</dd></div><div><dt>每次購買成本</dt><dd>NT$605</dd></div><div><dt>點擊率</dt><dd>0.82%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1371664248452658" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120249521744670545.jpg" alt="0826_超早鳥即將結束-煦暖曆136 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big mid">ROAS 1.49</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">0826_超早鳥即將結束-煦暖曆136</div>
+<dl><div><dt>花費</dt><dd>NT$36,744</dd></div><div><dt>購買</dt><dd>42</dd></div><div><dt>每次購買成本</dt><dd>NT$875</dd></div><div><dt>點擊率</dt><dd>2.30%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1410826107869805" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120250614693390545.jpg" alt="手帳_聖誕現貨_繆秝原片_聖誕配樂v2_1203 (1).mp4 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big mid">ROAS 1.44</span></div>
+<div class="cb"><div class="tr na">上一個 7 天花費太少，不比較</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">手帳_聖誕現貨_繆秝原片_聖誕配樂v2_1203 (1).mp4</div>
+<dl><div><dt>花費</dt><dd>NT$36,105</dd></div><div><dt>購買</dt><dd>48</dd></div><div><dt>每次購買成本</dt><dd>NT$752</dd></div><div><dt>點擊率</dt><dd>1.26%</dd></div></dl>
+<div class="cf">出現在 3 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1480504707568611" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120250599049080545.jpg" alt="xozMMBehvhnlmbsAHY2d0qZmWcwkItBiX3MW-X80zNQ.MP4 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big mid">ROAS 1.75</span></div>
+<div class="cb"><div class="tr up">▲ 上升 +71%（上一個 7 天 1.02）</div><div class="pd">幹話曆｜影片</div><div class="ck">xozMMBehvhnlmbsAHY2d0qZmWcwkItBiX3MW-X80zNQ.MP4</div>
+<dl><div><dt>花費</dt><dd>NT$37,504</dd></div><div><dt>購買</dt><dd>45</dd></div><div><dt>每次購買成本</dt><dd>NT$833</dd></div><div><dt>點擊率</dt><dd>0.95%</dd></div></dl>
+<div class="cf">出現在 6 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1479425717676510" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250444459850545.jpg" alt="旅行曆_v5_撞色景點_循環.gif 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big mid">ROAS 1.86</span></div>
+<div class="cb"><div class="tr flat">▬ 持平 +8%（上一個 7 天 1.72）</div><div class="pd">旅行機票日曆｜影片</div><div class="ck">旅行曆_v5_撞色景點_循環.gif</div>
+<dl><div><dt>花費</dt><dd>NT$32,255</dd></div><div><dt>購買</dt><dd>34</dd></div><div><dt>每次購買成本</dt><dd>NT$949</dd></div><div><dt>點擊率</dt><dd>0.74%</dd></div></dl>
+<div class="cf">出現在 3 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1478244361127979" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120250591480690545.jpg" alt="幹話曆_樣張.mp4 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big mid">ROAS 1.50</span></div>
+<div class="cb"><div class="tr flat">▬ 持平 +3%（上一個 7 天 1.45）</div><div class="pd">幹話曆｜影片</div><div class="ck">幹話曆_樣張.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$61,611</dd></div><div><dt>購買</dt><dd>75</dd></div><div><dt>每次購買成本</dt><dd>NT$821</dd></div><div><dt>點擊率</dt><dd>1.26%</dd></div></dl>
+<div class="cf">出現在 9 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1480325550919860" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250700175610545.jpg" alt="11.20丁丁④幹話_笑點開頭_v6.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big mid">ROAS 1.15</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -24%（上一個 7 天 1.50）</div><div class="pd">幹話曆｜影片</div><div class="ck">11.24_阿寧剪丁丁_笑點開頭</div>
+<dl><div><dt>花費</dt><dd>NT$61,619</dd></div><div><dt>購買</dt><dd>55</dd></div><div><dt>每次購買成本</dt><dd>NT$1,120</dd></div><div><dt>點擊率</dt><dd>1.16%</dd></div></dl>
+<div class="cf">出現在 10 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1487225760229839" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120250670661060545.jpg" alt="12.16_煦暖曆_手機日曆廣告_Widget換頁循環.mp4 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big mid">ROAS 1.65</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">12.16_煦暖曆_手機日曆廣告_Widget換頁循環.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$22,699</dd></div><div><dt>購買</dt><dd>37</dd></div><div><dt>每次購買成本</dt><dd>NT$613</dd></div><div><dt>點擊率</dt><dd>1.02%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1484982060454209" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250260259650545.jpg" alt="11.25_手帳_阿寧剪丁丁_照④結構.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big mid">ROAS 1.55</span></div>
+<div class="cb"><div class="tr na">上一個 7 天花費太少，不比較</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">11.25_手帳_阿寧剪丁丁_照④結構.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$24,936</dd></div><div><dt>購買</dt><dd>33</dd></div><div><dt>每次購買成本</dt><dd>NT$756</dd></div><div><dt>點擊率</dt><dd>0.80%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1457279629891119" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250526685130545.jpg" alt="12.07_煦暖曆_阿寧剪大C丁丁_②語錄開場當頭棒喝_墨綠金框.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big good">ROAS 2.44</span></div>
+<div class="cb"><div class="tr up">▲ 上升 +23%（上一個 7 天 1.98）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">12.07_煦暖曆_阿寧剪大C丁丁_②語錄開場當頭棒喝_墨綠金框.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$21,392</dd></div><div><dt>購買</dt><dd>32</dd></div><div><dt>每次購買成本</dt><dd>NT$668</dd></div><div><dt>點擊率</dt><dd>1.13%</dd></div></dl>
+<div class="cf">出現在 3 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1473816508237431" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120248848086780545.jpg" alt="0826_超早鳥即將結束-旅行機票日曆1 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big mid">ROAS 1.08</span></div>
+<div class="cb"><div class="tr up">▲ 上升 +30%（上一個 7 天 0.83）</div><div class="pd">旅行機票日曆｜圖片／分享</div><div class="ck">0826_超早鳥即將結束-旅行機票日曆1</div>
+<dl><div><dt>花費</dt><dd>NT$34,409</dd></div><div><dt>購買</dt><dd>29</dd></div><div><dt>每次購買成本</dt><dd>NT$1,187</dd></div><div><dt>點擊率</dt><dd>0.75%</dd></div></dl>
+<div class="cf">出現在 3 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1480516140900801" target="_blank" rel="noopener">開貼文 ↗</a></div><div class="cf">合併：0826_超早鳥即將結束-旅行機票日曆1／0826_超早鳥即將結束-旅行機票日曆1 9x16</div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120249659895860545.jpg" alt="1:1 .2 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big mid">ROAS 1.72</span></div>
+<div class="cb"><div class="tr flat">▬ 持平 -6%（上一個 7 天 1.83）</div><div class="pd">煦暖曆／手帳｜圖片／分享</div><div class="ck">1:1 .2</div>
+<dl><div><dt>花費</dt><dd>NT$21,201</dd></div><div><dt>購買</dt><dd>23</dd></div><div><dt>每次購買成本</dt><dd>NT$922</dd></div><div><dt>點擊率</dt><dd>0.88%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1420434080242341" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120248848904410545.jpg" alt="2027 幹話日曆 2.png 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big mid">ROAS 1.04</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -30%（上一個 7 天 1.49）</div><div class="pd">幹話曆｜圖片／分享</div><div class="ck">2027 幹話日曆 2.png</div>
+<dl><div><dt>花費</dt><dd>NT$31,971</dd></div><div><dt>購買</dt><dd>26</dd></div><div><dt>每次購買成本</dt><dd>NT$1,230</dd></div><div><dt>點擊率</dt><dd>0.73%</dd></div></dl>
+<div class="cf">出現在 3 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1371762138442869" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250635843040545.jpg" alt="18423055801195809 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big mid">ROAS 1.08</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">18423055801195809</div>
+<dl><div><dt>花費</dt><dd>NT$19,581</dd></div><div><dt>購買</dt><dd>15</dd></div><div><dt>每次購買成本</dt><dd>NT$1,305</dd></div><div><dt>點擊率</dt><dd>1.09%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/2266220860256819/posts/1469003802015349" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120250444355790545.jpg" alt="1115手帳_寫得下去的手帳.MOV 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big mid">ROAS 1.58</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -15%（上一個 7 天 1.85）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">1115手帳_寫得下去的手帳.MOV</div>
+<dl><div><dt>花費</dt><dd>NT$49,216</dd></div><div><dt>購買</dt><dd>61</dd></div><div><dt>每次購買成本</dt><dd>NT$807</dd></div><div><dt>點擊率</dt><dd>1.15%</dd></div></dl>
+<div class="cf">出現在 8 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1469029535382795" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250426798770545.jpg" alt="手帳介紹 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big mid">ROAS 1.72</span></div>
+<div class="cb"><div class="tr up">▲ 上升 +39%（上一個 7 天 1.23）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">手帳介紹</div>
+<dl><div><dt>花費</dt><dd>NT$17,794</dd></div><div><dt>購買</dt><dd>28</dd></div><div><dt>每次購買成本</dt><dd>NT$636</dd></div><div><dt>點擊率</dt><dd>0.56%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1467352015550547" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250559805470545.jpg" alt="12.07_旅行機票日曆_聖誕送禮巫巫_B以為是巧克力_片尾丁丁聖誕桌修掉結尾伸手_v10.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.91</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -60%（上一個 7 天 2.27）</div><div class="pd">旅行機票日曆｜影片</div><div class="ck">12.07_旅行機票日曆_聖誕送禮巫巫_B以為是巧克力_片尾丁丁聖誕桌修掉結尾伸手_v10.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$17,378</dd></div><div><dt>購買</dt><dd>13</dd></div><div><dt>每次購買成本</dt><dd>NT$1,337</dd></div><div><dt>點擊率</dt><dd>1.10%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1476626554623093" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120250426798810545.jpg" alt="林禹岑71 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big mid">ROAS 1.72</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -27%（上一個 7 天 2.36）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">林禹岑71</div>
+<dl><div><dt>花費</dt><dd>NT$15,740</dd></div><div><dt>購買</dt><dd>26</dd></div><div><dt>每次購買成本</dt><dd>NT$605</dd></div><div><dt>點擊率</dt><dd>1.71%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1467352028883879" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250526685140545.jpg" alt="12.08_煦暖曆_逐格動畫_無印風居家背景_鏡頭靠近產品放大_主標2027煦暖曆_循環 (1).mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big mid">ROAS 1.96</span></div>
+<div class="cb"><div class="tr flat">▬ 持平 -4%（上一個 7 天 2.04）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">12.08_煦暖曆_逐格動畫_無印風居家背景_鏡頭靠近產品放大_主標2027煦暖曆_循環 (1).mp4</div>
+<dl><div><dt>花費</dt><dd>NT$15,539</dd></div><div><dt>購買</dt><dd>20</dd></div><div><dt>每次購買成本</dt><dd>NT$777</dd></div><div><dt>點擊率</dt><dd>0.95%</dd></div></dl>
+<div class="cf">出現在 3 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1473816431570772" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250495695390545.jpg" alt="12.01_煦暖曆_阿寧口播_唸作家語錄開場_大C丁丁混剪_v4.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big good">ROAS 2.01</span></div>
+<div class="cb"><div class="tr up">▲ 上升 +23%（上一個 7 天 1.63）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">12.01_煦暖曆_阿寧口播_唸作家語錄開場_大C丁丁混剪_v4.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$32,099</dd></div><div><dt>購買</dt><dd>41</dd></div><div><dt>每次購買成本</dt><dd>NT$783</dd></div><div><dt>點擊率</dt><dd>0.79%</dd></div></dl>
+<div class="cf">出現在 3 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1472286708390411" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250222770200545.jpg" alt="煦暖曆_C_六款代表色_循環.gif 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big mid">ROAS 1.89</span></div>
+<div class="cb"><div class="tr flat">▬ 持平 +2%（上一個 7 天 1.86）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">煦暖曆_C_六款代表色_循環.gif</div>
+<dl><div><dt>花費</dt><dd>NT$13,517</dd></div><div><dt>購買</dt><dd>18</dd></div><div><dt>每次購買成本</dt><dd>NT$751</dd></div><div><dt>點擊率</dt><dd>0.60%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1455024080116674" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120250647191090545.jpg" alt="chengviii 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big mid">ROAS 1.20</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">幹話曆｜影片</div><div class="ck">chengviii</div>
+<dl><div><dt>花費</dt><dd>NT$18,323</dd></div><div><dt>購買</dt><dd>16</dd></div><div><dt>每次購買成本</dt><dd>NT$1,145</dd></div><div><dt>點擊率</dt><dd>1.11%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/103070132517492/posts/1769094328112429" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120250670661070545.jpg" alt="12.21_手機版幹話曆_點開小人動畫唸幹話_想得開五連發_v1.mp4 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big bad">ROAS 0.93</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">幹話曆｜影片</div><div class="ck">12.21_手機版幹話曆_點開小人動畫唸幹話_想得開五連發_v1.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$13,198</dd></div><div><dt>購買</dt><dd>12</dd></div><div><dt>每次購買成本</dt><dd>NT$1,100</dd></div><div><dt>點擊率</dt><dd>1.18%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1484982037120878" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120250260262040545.jpg" alt="11.20_阿寧剪丁丁手帳_形象短版_v2_banner.mp4 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big mid">ROAS 1.59</span></div>
+<div class="cb"><div class="tr na">上一個 7 天花費太少，不比較</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">11.20_阿寧剪丁丁手帳_形象短版_v2_banner.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$10,622</dd></div><div><dt>購買</dt><dd>17</dd></div><div><dt>每次購買成本</dt><dd>NT$625</dd></div><div><dt>點擊率</dt><dd>1.07%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1457279636557785" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120249407973500545.jpg" alt="103 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big good">ROAS 2.77</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -27%（上一個 7 天 3.79）</div><div class="pd">幹話曆｜圖片／分享</div><div class="ck">103</div>
+<dl><div><dt>花費</dt><dd>NT$9,539</dd></div><div><dt>購買</dt><dd>20</dd></div><div><dt>每次購買成本</dt><dd>NT$477</dd></div><div><dt>點擊率</dt><dd>0.87%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1406179858334430" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250549797450545.jpg" alt="幹話曆_聖誕現貨_寧剪楊詠翔_丁法再製v7_1129.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.82</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -44%（上一個 7 天 1.48）</div><div class="pd">幹話曆｜影片</div><div class="ck">幹話曆_聖誕現貨_寧剪楊詠翔_丁法再製v7_1129.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$9,371</dd></div><div><dt>購買</dt><dd>7</dd></div><div><dt>每次購買成本</dt><dd>NT$1,339</dd></div><div><dt>點擊率</dt><dd>0.99%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1475611338057948" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250593279510545.jpg" alt="12.16_手機版煦暖曆_送朋友_換內頁_字動_71折彈跳_v2.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big mid">ROAS 1.26</span></div>
+<div class="cb"><div class="tr flat">▬ 持平 +9%（上一個 7 天 1.15）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">12.16_手機版煦暖曆_送朋友_換內頁_字動_71折彈跳_v2.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$20,299</dd></div><div><dt>購買</dt><dd>19</dd></div><div><dt>每次購買成本</dt><dd>NT$1,068</dd></div><div><dt>點擊率</dt><dd>0.94%</dd></div></dl>
+<div class="cf">出現在 9 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1479084491043966" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120249408011500545.jpg" alt="104 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big mid">ROAS 1.36</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">—｜圖片／分享</div><div class="ck">104</div>
+<dl><div><dt>花費</dt><dd>NT$9,313</dd></div><div><dt>購買</dt><dd>12</dd></div><div><dt>每次購買成本</dt><dd>NT$776</dd></div><div><dt>點擊率</dt><dd>0.57%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1403647021921047" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120250244518490545.jpg" alt="1115手帳_阿寧開箱.MOV 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big mid">ROAS 1.15</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -26%（上一個 7 天 1.55）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">1115手帳_阿寧開箱.MOV</div>
+<dl><div><dt>花費</dt><dd>NT$29,656</dd></div><div><dt>購買</dt><dd>33</dd></div><div><dt>每次購買成本</dt><dd>NT$899</dd></div><div><dt>點擊率</dt><dd>1.29%</dd></div></dl>
+<div class="cf">出現在 8 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1481069164178832" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250571227590545.jpg" alt="許家瑜_機票旅行日曆__旅行機票日曆2.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.94</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -39%（上一個 7 天 1.56）</div><div class="pd">旅行機票日曆｜圖片／分享</div><div class="ck">許家瑜_機票旅行日曆__旅行機票日曆2.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$12,461</dd></div><div><dt>購買</dt><dd>9</dd></div><div><dt>每次購買成本</dt><dd>NT$1,385</dd></div><div><dt>點擊率</dt><dd>0.66%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1477689461183469" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120250260315270545.jpg" alt="阿寧開箱_幹話曆開箱.mp4 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big bad">ROAS 0.89</span></div>
+<div class="cb"><div class="tr up">▲ 上升 +73%（上一個 7 天 0.52）</div><div class="pd">幹話曆｜影片</div><div class="ck">阿寧開箱_幹話曆開箱.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$8,742</dd></div><div><dt>購買</dt><dd>5</dd></div><div><dt>每次購買成本</dt><dd>NT$1,748</dd></div><div><dt>點擊率</dt><dd>0.69%</dd></div></dl>
+<div class="cf">出現在 8 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1486052367013845" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250573292110545.jpg" alt="手帳介紹 - c 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.85</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -37%（上一個 7 天 1.34）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">手帳介紹 - c</div>
+<dl><div><dt>花費</dt><dd>NT$6,353</dd></div><div><dt>購買</dt><dd>4</dd></div><div><dt>每次購買成本</dt><dd>NT$1,588</dd></div><div><dt>點擊率</dt><dd>0.95%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1477870341165381" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120250426876140545.jpg" alt="熊岳成_煦暖手帳.mp4 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big mid">ROAS 1.59</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -41%（上一個 7 天 2.70）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">熊岳成_煦暖手帳.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$5,720</dd></div><div><dt>購買</dt><dd>8</dd></div><div><dt>每次購買成本</dt><dd>NT$715</dd></div><div><dt>點擊率</dt><dd>1.11%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1467351965550552" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120250549795140545.jpg" alt="11.22_幹話曆_小編開箱_阿寧聲音版_開頭改本人錄音.mp4 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big good">ROAS 2.36</span></div>
+<div class="cb"><div class="tr up">▲ 上升 +94%（上一個 7 天 1.22）</div><div class="pd">幹話曆｜影片</div><div class="ck">11.22_幹話曆_小編開箱_阿寧聲音版_開頭改本人錄音.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$5,357</dd></div><div><dt>購買</dt><dd>8</dd></div><div><dt>每次購買成本</dt><dd>NT$670</dd></div><div><dt>點擊率</dt><dd>1.07%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1475611341391281" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120250599049100545.jpg" alt="wa7BYvg0lxzKwGhp0eJqJL6YkKzW4KxaWyaXqMArkyY.MP4 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big mid">ROAS 1.11</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -79%（上一個 7 天 5.14）</div><div class="pd">幹話曆｜影片</div><div class="ck">wa7BYvg0lxzKwGhp0eJqJL6YkKzW4KxaWyaXqMArkyY.MP4</div>
+<dl><div><dt>花費</dt><dd>NT$7,106</dd></div><div><dt>購買</dt><dd>7</dd></div><div><dt>每次購買成本</dt><dd>NT$1,015</dd></div><div><dt>點擊率</dt><dd>0.97%</dd></div></dl>
+<div class="cf">出現在 7 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1479425707676511" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120249858906000545.jpg" alt="71折幹話 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big bad">ROAS 0.00</span></div>
+<div class="cb"><div class="tr flat">▬ 持平 +0%（上一個 7 天 0.00）</div><div class="pd">幹話曆｜圖片／分享</div><div class="ck">71折幹話</div>
+<dl><div><dt>花費</dt><dd>NT$7,885</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>0.35%</dd></div></dl>
+<div class="cf">出現在 4 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1443068844645531" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250647111990545.jpg" alt="11.20_日日法華_丁丁_焦慮開頭_v3_banner_暗紅.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big mid">ROAS 1.14</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">—｜影片</div><div class="ck">11.20_日日法華_丁丁_焦慮開頭_v3_banner_暗紅.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$5,171</dd></div><div><dt>購買</dt><dd>5</dd></div><div><dt>每次購買成本</dt><dd>NT$1,034</dd></div><div><dt>點擊率</dt><dd>1.19%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1483070277312054" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120250656762720545.jpg" alt="12.16_幹話曆_大C幹話連發_過年預購v7_底部文案三句輪播.mp4 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big mid">ROAS 1.51</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">幹話曆｜圖片／分享</div><div class="ck">12.16_幹話曆_大C幹話連發_過年預購v7_底部文案三句輪播.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$4,518</dd></div><div><dt>購買</dt><dd>6</dd></div><div><dt>每次購買成本</dt><dd>NT$753</dd></div><div><dt>點擊率</dt><dd>1.02%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1484001447218937" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250646973770545.jpg" alt="1116_機票曆阿寧_上班族厭世版.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big mid">ROAS 1.07</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -42%（上一個 7 天 1.84）</div><div class="pd">旅行機票日曆｜影片</div><div class="ck">1116_機票曆阿寧_上班族厭世版.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$11,767</dd></div><div><dt>購買</dt><dd>10</dd></div><div><dt>每次購買成本</dt><dd>NT$1,177</dd></div><div><dt>點擊率</dt><dd>0.95%</dd></div></dl>
+<div class="cf">出現在 5 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1483042223981526" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250260259640545.jpg" alt="11.26_手帳_阿寧剪阿寧_C結構.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big mid">ROAS 1.24</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -11%（上一個 7 天 1.39）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">11.26_手帳_阿寧剪阿寧_C結構.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$5,170</dd></div><div><dt>購買</dt><dd>7</dd></div><div><dt>每次購買成本</dt><dd>NT$739</dd></div><div><dt>點擊率</dt><dd>1.29%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1457279673224448" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250362974290545.jpg" alt="12.01_煦暖曆_阿寧口播_聖誕禮物買了嗎_大C丁丁混剪_v4.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big mid">ROAS 1.68</span></div>
+<div class="cb"><div class="tr up">▲ 上升 +73%（上一個 7 天 0.97）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">12.01_煦暖曆_阿寧口播_聖誕禮物買了嗎_大C丁丁混剪_v4.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$4,345</dd></div><div><dt>購買</dt><dd>4</dd></div><div><dt>每次購買成本</dt><dd>NT$1,086</dd></div><div><dt>點擊率</dt><dd>1.28%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1463658772586538" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250622582510545.jpg" alt="fenfen929 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.85</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">fenfen929</div>
+<dl><div><dt>花費</dt><dd>NT$4,269</dd></div><div><dt>購買</dt><dd>3</dd></div><div><dt>每次購買成本</dt><dd>NT$1,423</dd></div><div><dt>點擊率</dt><dd>0.98%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/107250305350329/posts/1492515402209269" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250656762730545.jpg" alt="12.16_幹話曆_丁丁完售加開_晚鳥送手機版v2_加幹話＋丁丁成片調色＋晚鳥讀音.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.86</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">幹話曆｜圖片／分享</div><div class="ck">12.16_幹話曆_丁丁完售加開_晚鳥送手機版v2_加幹話＋丁丁成片調色＋晚鳥讀音.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$4,657</dd></div><div><dt>購買</dt><dd>5</dd></div><div><dt>每次購買成本</dt><dd>NT$931</dd></div><div><dt>點擊率</dt><dd>1.13%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1484001427218939" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250622403920545.jpg" alt="幹話曆_大C開箱A_④結構C外框_過年預購v4_名牌置中.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.35</span></div>
+<div class="cb"><div class="tr na">上一個 7 天花費太少，不比較</div><div class="pd">幹話曆｜圖片／分享</div><div class="ck">幹話曆_大C開箱A_④結構C外框_過年預購v4_名牌置中.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$5,758</dd></div><div><dt>購買</dt><dd>2</dd></div><div><dt>每次購買成本</dt><dd>NT$2,879</dd></div><div><dt>點擊率</dt><dd>0.79%</dd></div></dl>
+<div class="cf">出現在 6 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1481061757512906" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250622623000545.jpg" alt="lele_freemind 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.15</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">lele_freemind</div>
+<dl><div><dt>花費</dt><dd>NT$6,135</dd></div><div><dt>購買</dt><dd>1</dd></div><div><dt>每次購買成本</dt><dd>NT$6,135</dd></div><div><dt>點擊率</dt><dd>1.47%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/280146138506400/posts/1598968288656506" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250592622810545.jpg" alt="12.16_手機版幹話曆_送朋友_換內頁_字動_71折彈跳_v2.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.47</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -88%（上一個 7 天 3.96）</div><div class="pd">幹話曆｜影片</div><div class="ck">12.16_手機版幹話曆_送朋友_換內頁_字動_71折彈跳_v2.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$4,460</dd></div><div><dt>購買</dt><dd>2</dd></div><div><dt>每次購買成本</dt><dd>NT$2,230</dd></div><div><dt>點擊率</dt><dd>0.57%</dd></div></dl>
+<div class="cf">出現在 5 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1479084311043984" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250363150790545.jpg" alt="手帳_聖誕現貨_寧剪阿寧_換背景特寫開箱v12_1201.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.84</span></div>
+<div class="cb"><div class="tr na">上一個 7 天花費太少，不比較</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">手帳_聖誕現貨_寧剪阿寧_換背景特寫開箱v12_1201.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$3,110</dd></div><div><dt>購買</dt><dd>2</dd></div><div><dt>每次購買成本</dt><dd>NT$1,555</dd></div><div><dt>點擊率</dt><dd>1.10%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1463668929252189" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250622334100545.jpg" alt="幹話曆_丁丁開箱_④結構C外框_過年預購v4_名牌置中.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.30</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">幹話曆｜圖片／分享</div><div class="ck">幹話曆_丁丁開箱_④結構C外框_過年預購v4_名牌置中.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$3,289</dd></div><div><dt>購買</dt><dd>1</dd></div><div><dt>每次購買成本</dt><dd>NT$3,289</dd></div><div><dt>點擊率</dt><dd>0.65%</dd></div></dl>
+<div class="cf">出現在 3 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1481061714179577" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120250614753810545.jpg" alt="KOC_鄭怡荷_幹話曆v3_v7.mp4 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big bad">ROAS 0.80</span></div>
+<div class="cb"><div class="tr flat">▬ 持平 +8%（上一個 7 天 0.74）</div><div class="pd">幹話曆｜圖片／分享</div><div class="ck">KOC_鄭怡荷_幹話曆v3_v7.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$11,595</dd></div><div><dt>購買</dt><dd>8</dd></div><div><dt>每次購買成本</dt><dd>NT$1,449</dd></div><div><dt>點擊率</dt><dd>0.96%</dd></div></dl>
+<div class="cf">出現在 7 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1480511720901243" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250581184630545.jpg" alt="11.22_幹話曆_阿寧剪大C開箱.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.67</span></div>
+<div class="cb"><div class="tr na">上一個 7 天花費太少，不比較</div><div class="pd">幹話曆｜影片</div><div class="ck">11.22_幹話曆_阿寧剪大C開箱.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$2,872</dd></div><div><dt>購買</dt><dd>1</dd></div><div><dt>每次購買成本</dt><dd>NT$2,872</dd></div><div><dt>點擊率</dt><dd>0.79%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1478228171129598" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250394396150545.jpg" alt="12.03_幹話曆_春節嗆親戚_漫畫風GIF_v8.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big mid">ROAS 1.70</span></div>
+<div class="cb"><div class="tr up">▲ 上升 +17%（上一個 7 天 1.46）</div><div class="pd">幹話曆｜影片</div><div class="ck">12.03_幹話曆_春節嗆親戚_漫畫風GIF_v8.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$4,621</dd></div><div><dt>購買</dt><dd>5</dd></div><div><dt>每次購買成本</dt><dd>NT$924</dd></div><div><dt>點擊率</dt><dd>1.22%</dd></div></dl>
+<div class="cf">出現在 3 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1465376065748142" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250526685120545.jpg" alt="12.08_煦暖曆_阿寧剪大C巫巫_日曆介紹DoDo切點_老日曆撕三張開場.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big good">ROAS 2.73</span></div>
+<div class="cb"><div class="tr up">▲ 上升 +39%（上一個 7 天 1.96）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">12.08_煦暖曆_阿寧剪大C巫巫_日曆介紹DoDo切點_老日曆撕三張開場.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$2,767</dd></div><div><dt>購買</dt><dd>4</dd></div><div><dt>每次購買成本</dt><dd>NT$692</dd></div><div><dt>點擊率</dt><dd>1.02%</dd></div></dl>
+<div class="cf">出現在 3 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1473816451570770" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250244498060545.jpg" alt="手帳_11月素材_第三款.gif＋KOC_林禹岑_手帳v2__2027手帳.mp4綜合 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.00</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -100%（上一個 7 天 2.06）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">手帳_11月素材_第三款.gif＋KOC_林禹岑_手帳v2__2027手帳.mp4綜合</div>
+<dl><div><dt>花費</dt><dd>NT$2,605</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>1.01%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1456376509981431" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120248848080720545.jpg" alt="0826_超早鳥即將結束-旅行機票日曆4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.86</span></div>
+<div class="cb"><div class="tr up">▲ 上升 +64%（上一個 7 天 0.53）</div><div class="pd">旅行機票日曆｜圖片／分享</div><div class="ck">0826_超早鳥即將結束-旅行機票日曆4</div>
+<dl><div><dt>花費</dt><dd>NT$2,410</dd></div><div><dt>購買</dt><dd>2</dd></div><div><dt>每次購買成本</dt><dd>NT$1,205</dd></div><div><dt>點擊率</dt><dd>0.53%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1477911247827957" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120248848904400545.jpg" alt="2027 幹話日曆4.png 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big good">ROAS 3.44</span></div>
+<div class="cb"><div class="tr up">▲ 上升 +249%（上一個 7 天 0.99）</div><div class="pd">幹話曆｜圖片／分享</div><div class="ck">2027 幹話日曆4.png</div>
+<dl><div><dt>花費</dt><dd>NT$2,413</dd></div><div><dt>購買</dt><dd>6</dd></div><div><dt>每次購買成本</dt><dd>NT$402</dd></div><div><dt>點擊率</dt><dd>1.21%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1371762161776200" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120249877298940545.jpg" alt="1103 71折.幹話曆_實體x手 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.84</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">幹話曆｜影片</div><div class="ck">1103 71折.幹話曆_實體x手</div>
+<dl><div><dt>花費</dt><dd>NT$2,276</dd></div><div><dt>購買</dt><dd>1</dd></div><div><dt>每次購買成本</dt><dd>NT$2,276</dd></div><div><dt>點擊率</dt><dd>0.93%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1433611628924586" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250391615630545.jpg" alt="旅行機票日曆｜景點對聯V7_感情與壓力_v10登機牌.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.00</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -100%（上一個 7 天 3.54）</div><div class="pd">旅行機票日曆｜影片</div><div class="ck">旅行機票日曆｜景點對聯V7_感情與壓力_v10登機牌.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$2,125</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>0.76%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1465194262432989" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120249652565310545.jpg" alt="幹話開箱 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.00</span></div>
+<div class="cb"><div class="tr flat">▬ 持平 +0%（上一個 7 天 0.00）</div><div class="pd">幹話曆｜影片</div><div class="ck">幹話開箱</div>
+<dl><div><dt>花費</dt><dd>NT$1,983</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>0.90%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1420036296948786" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250622664490545.jpg" alt="hsuweiwei._.0503 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big mid">ROAS 1.30</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">幹話曆｜影片</div><div class="ck">hsuweiwei._.0503</div>
+<dl><div><dt>花費</dt><dd>NT$2,241</dd></div><div><dt>購買</dt><dd>2</dd></div><div><dt>每次購買成本</dt><dd>NT$1,120</dd></div><div><dt>點擊率</dt><dd>1.71%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/501097453087153/posts/1197193399327605" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250391623070545.jpg" alt="旅行曆_實體x手機_P1_循環.gif 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big mid">ROAS 1.82</span></div>
+<div class="cb"><div class="tr up">▲ 上升 +100%（上一個 7 天 0.00）</div><div class="pd">旅行機票日曆｜影片</div><div class="ck">旅行曆_實體x手機_P1_循環.gif</div>
+<dl><div><dt>花費</dt><dd>NT$3,038</dd></div><div><dt>購買</dt><dd>2</dd></div><div><dt>每次購買成本</dt><dd>NT$1,519</dd></div><div><dt>點擊率</dt><dd>0.50%</dd></div></dl>
+<div class="cf">出現在 4 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1465194215766327" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250559805460545.jpg" alt="12.07_旅行機票日曆_聖誕送禮巫巫_A內頁牆_片尾改丁丁聖誕桌_v8.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big good">ROAS 3.52</span></div>
+<div class="cb"><div class="tr up">▲ 上升 +281%（上一個 7 天 0.93）</div><div class="pd">旅行機票日曆｜影片</div><div class="ck">12.07_旅行機票日曆_聖誕送禮巫巫_A內頁牆_片尾改丁丁聖誕桌_v8.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$1,881</dd></div><div><dt>購買</dt><dd>6</dd></div><div><dt>每次購買成本</dt><dd>NT$314</dd></div><div><dt>點擊率</dt><dd>0.73%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1476626591289756" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120250670661080545.jpg" alt="12.16_手機版幹話曆_小工具點開小人動畫_0106_聖誕71折_v2.mp412.16_手機版幹話曆_小工具點開小人動畫_0106_聖誕71折_v2.mp4 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big good">ROAS 5.54</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">幹話曆｜影片</div><div class="ck">12.16_手機版幹話曆_小工具點開小人動畫_0106_聖誕71折_v2.mp412.16_手機版幹話曆_小工具點開小人動畫_0106_聖誕71折_v2.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$1,889</dd></div><div><dt>購買</dt><dd>7</dd></div><div><dt>每次購買成本</dt><dd>NT$270</dd></div><div><dt>點擊率</dt><dd>1.28%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1484982063787542" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250626660760545.jpg" alt="#北漂離線訊號 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.00</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">#北漂離線訊號</div>
+<dl><div><dt>花費</dt><dd>NT$1,733</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>1.05%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/155742474522486/posts/1152434074451782" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250244498040545.jpg" alt="手帳_11月素材_第四款.gif 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.48</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -61%（上一個 7 天 1.25）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">手帳_11月素材_第四款.gif</div>
+<dl><div><dt>花費</dt><dd>NT$1,749</dd></div><div><dt>購買</dt><dd>1</dd></div><div><dt>每次購買成本</dt><dd>NT$1,749</dd></div><div><dt>點擊率</dt><dd>1.35%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1456376449981437" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250655465730545.jpg" alt="阿寧_旅行機票日曆v4__旅行曆V3商品.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.82</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">旅行機票日曆｜影片</div><div class="ck">阿寧_旅行機票日曆v4__旅行曆V3商品.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$1,316</dd></div><div><dt>購買</dt><dd>1</dd></div><div><dt>每次購買成本</dt><dd>NT$1,316</dd></div><div><dt>點擊率</dt><dd>0.81%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1483887337230348" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250551306790545.jpg" alt="11.22_煦暖曆_小編開箱_阿寧聲音版_開頭改本人錄音.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big mid">ROAS 1.21</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -26%（上一個 7 天 1.63）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">11.22_煦暖曆_小編開箱_阿寧聲音版_開頭改本人錄音.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$1,307</dd></div><div><dt>購買</dt><dd>1</dd></div><div><dt>每次購買成本</dt><dd>NT$1,307</dd></div><div><dt>點擊率</dt><dd>1.10%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1475841454701603" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120249408011490545.jpg" alt="106.gif 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.00</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">幹話曆｜影片</div><div class="ck">106.gif</div>
+<dl><div><dt>花費</dt><dd>NT$1,210</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>0.80%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1403647278587688" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250607360670545.jpg" alt="幹話曆_吳琬軒_過年預購v5_春聯門框外框_名牌置中.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.00</span></div>
+<div class="cb"><div class="tr na">上一個 7 天花費太少，不比較</div><div class="pd">幹話曆｜影片</div><div class="ck">幹話曆_吳琬軒_過年預購v5_春聯門框外框_名牌置中.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$1,160</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>1.16%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1480109627608119" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120249554321770545.jpg" alt="2027 多日历幹話日曆 9-16gif.gif 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big mid">ROAS 1.72</span></div>
+<div class="cb"><div class="tr up">▲ 上升 +32%（上一個 7 天 1.30）</div><div class="pd">幹話曆｜影片</div><div class="ck">2027 多日历幹話日曆 9-16gif.gif</div>
+<dl><div><dt>花費</dt><dd>NT$1,112</dd></div><div><dt>購買</dt><dd>1</dd></div><div><dt>每次購買成本</dt><dd>NT$1,112</dd></div><div><dt>點擊率</dt><dd>0.49%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1413537674265315" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250656947360545.jpg" alt="IMG_3225.JPG 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.97</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">煦暖曆／手帳｜圖片／分享</div><div class="ck">IMG_3225.JPG</div>
+<dl><div><dt>花費</dt><dd>NT$1,027</dd></div><div><dt>購買</dt><dd>1</dd></div><div><dt>每次購買成本</dt><dd>NT$1,027</dd></div><div><dt>點擊率</dt><dd>0.81%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1484023223883426" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120250700175620545.jpg" alt="換文案縮圖1 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big bad">ROAS 0.00</span></div>
+<div class="cb"><div class="tr na">上一個 7 天花費太少，不比較</div><div class="pd">幹話曆｜影片</div><div class="ck">換文案縮圖1</div>
+<dl><div><dt>花費</dt><dd>NT$1,314</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>1.13%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1487225776896504" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120249660010380545.jpg" alt="煦暖曆介紹 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.00</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -100%（上一個 7 天 0.95）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">煦暖曆介紹</div>
+<dl><div><dt>花費</dt><dd>NT$921</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>0.42%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1420443210241428" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120249682282740545.jpg" alt="KOC_韓雅蓁_幹話曆v3_v7.mp4 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big bad">ROAS 0.92</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -44%（上一個 7 天 1.63）</div><div class="pd">幹話曆｜影片</div><div class="ck">KOC_韓雅蓁_幹話曆v3_v7.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$1,089</dd></div><div><dt>購買</dt><dd>1</dd></div><div><dt>每次購買成本</dt><dd>NT$1,089</dd></div><div><dt>點擊率</dt><dd>1.40%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1480947880857627" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120249660035340545.jpg" alt="幹話介紹 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big mid">ROAS 1.23</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">幹話曆｜影片</div><div class="ck">幹話介紹</div>
+<dl><div><dt>花費</dt><dd>NT$810</dd></div><div><dt>購買</dt><dd>1</dd></div><div><dt>每次購買成本</dt><dd>NT$810</dd></div><div><dt>點擊率</dt><dd>1.07%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1420443200241429" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250622405910545.jpg" alt="幹話曆_漫畫風_月底吃土_過年預購v2_紅包袋外框.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big good">ROAS 2.11</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">幹話曆｜圖片／分享</div><div class="ck">幹話曆_漫畫風_月底吃土_過年預購v2_紅包袋外框.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$910</dd></div><div><dt>購買</dt><dd>1</dd></div><div><dt>每次購買成本</dt><dd>NT$910</dd></div><div><dt>點擊率</dt><dd>0.43%</dd></div></dl>
+<div class="cf">出現在 5 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1481061700846245" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250560403540545.jpg" alt="影片｜語錄卡｜0912語錄卡 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.00</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -100%（上一個 7 天 1.49）</div><div class="pd">—｜圖片／分享</div><div class="ck">影片｜語錄卡｜0912語錄卡</div>
+<dl><div><dt>花費</dt><dd>NT$1,239</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>0.78%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1476744291277986" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250526685150545.jpg" alt="煦暖曆｜單本日曆 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big good">ROAS 4.99</span></div>
+<div class="cb"><div class="tr up">▲ 上升 +21%（上一個 7 天 4.13）</div><div class="pd">煦暖曆／手帳｜圖片／分享</div><div class="ck">煦暖曆｜單本日曆</div>
+<dl><div><dt>花費</dt><dd>NT$752</dd></div><div><dt>購買</dt><dd>1</dd></div><div><dt>每次購買成本</dt><dd>NT$752</dd></div><div><dt>點擊率</dt><dd>1.11%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1473816074904141" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120250394511720545.jpg" alt="12.03_幹話曆_春節嗆親戚_說出來你們可能不相信_v7.mp4 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big good">ROAS 6.17</span></div>
+<div class="cb"><div class="tr up">▲ 上升 +110%（上一個 7 天 2.95）</div><div class="pd">幹話曆｜影片</div><div class="ck">12.03_幹話曆_春節嗆親戚_說出來你們可能不相信_v7.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$758</dd></div><div><dt>購買</dt><dd>2</dd></div><div><dt>每次購買成本</dt><dd>NT$379</dd></div><div><dt>點擊率</dt><dd>1.38%</dd></div></dl>
+<div class="cf">出現在 3 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1465377619081320" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250626790550545.jpg" alt="✈️ 2027 旅行機票日曆◝ 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.00</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">旅行機票日曆｜影片</div><div class="ck">✈️ 2027 旅行機票日曆◝</div>
+<dl><div><dt>花費</dt><dd>NT$1,024</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>1.30%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/1467916183061174/posts/2267376213847738" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120248886201920545.jpg" alt="4x5 -02 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big mid">ROAS 1.98</span></div>
+<div class="cb"><div class="tr up">▲ 上升 +40%（上一個 7 天 1.41）</div><div class="pd">—｜圖片／分享</div><div class="ck">4x5 -02</div>
+<dl><div><dt>花費</dt><dd>NT$1,008</dd></div><div><dt>購買</dt><dd>2</dd></div><div><dt>每次購買成本</dt><dd>NT$504</dd></div><div><dt>點擊率</dt><dd>2.06%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1374089341543482" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250526685160545.jpg" alt="靜態圖｜KOL語錄白｜/單圖 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big good">ROAS 4.60</span></div>
+<div class="cb"><div class="tr up">▲ 上升 +11%（上一個 7 天 4.16）</div><div class="pd">—｜圖片／分享</div><div class="ck">靜態圖｜KOL語錄白｜/單圖</div>
+<dl><div><dt>花費</dt><dd>NT$622</dd></div><div><dt>購買</dt><dd>2</dd></div><div><dt>每次購買成本</dt><dd>NT$311</dd></div><div><dt>點擊率</dt><dd>0.94%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1473816091570806" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120248886202040545.jpg" alt="16.9 6.1 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.00</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -100%（上一個 7 天 2.18）</div><div class="pd">—｜圖片／分享</div><div class="ck">16.9 6.1</div>
+<dl><div><dt>花費</dt><dd>NT$836</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>1.50%</dd></div></dl>
+<div class="cf">出現在 3 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1374089451543471" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250684948990545.jpg" alt="1223-2 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.00</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">1223-2</div>
+<dl><div><dt>花費</dt><dd>NT$914</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>0.70%</dd></div></dl>
+<div class="cf">出現在 7 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1486052450347170" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250560403610545.jpg" alt="影片｜語錄卡｜1111現貨開箱 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big good">ROAS 2.73</span></div>
+<div class="cb"><div class="tr up">▲ 上升 +166%（上一個 7 天 1.03）</div><div class="pd">—｜圖片／分享</div><div class="ck">影片｜語錄卡｜1111現貨開箱</div>
+<dl><div><dt>花費</dt><dd>NT$694</dd></div><div><dt>購買</dt><dd>1</dd></div><div><dt>每次購買成本</dt><dd>NT$694</dd></div><div><dt>點擊率</dt><dd>1.02%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1476744094611339" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250260262020545.jpg" alt="11.21_阿寧剪大C手帳_聖誕歲末_v3.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr na">上一個 7 天花費太少，不比較</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">11.21_阿寧剪大C手帳_聖誕歲末_v3.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$477</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>0.71%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1457279639891118" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250599049090545.jpg" alt="12.16_手機版幹話曆_巫巫過年嗆親戚_文字不互蓋＋幹話寶典外框v3.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr flat">▬ 持平 +0%（上一個 7 天 0.00）</div><div class="pd">幹話曆｜影片</div><div class="ck">12.16_手機版幹話曆_巫巫過年嗆親戚_文字不互蓋＋幹話寶典外框v3.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$451</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>2.02%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1479425691009846" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250684949010545.jpg" alt="1223-1 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big bad">ROAS 0.00</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">1223-1</div>
+<dl><div><dt>花費</dt><dd>NT$798</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>0.91%</dd></div></dl>
+<div class="cf">出現在 7 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1486052387013843" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120250426798800545.jpg" alt="楊倇綺 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr na">上一個 7 天花費太少，不比較</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">楊倇綺</div>
+<dl><div><dt>花費</dt><dd>NT$378</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>0.96%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1467352025550546" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250573126650545.jpg" alt="1115手帳_覺察手帳.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -100%（上一個 7 天 1.05）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">1115手帳_覺察手帳.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$362</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>1.40%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1477862931166122" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250559805430545.jpg" alt="旅行曆_v5_撞色景點_循環.gif 換縮圖 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -100%（上一個 7 天 2.63）</div><div class="pd">旅行機票日曆｜影片</div><div class="ck">旅行曆_v5_撞色景點_循環.gif 換縮圖</div>
+<dl><div><dt>花費</dt><dd>NT$356</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>1.96%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1477835397835542" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250635831620545.jpg" alt="🎁交換禮物季要到了 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">旅行機票日曆｜圖片／分享</div><div class="ck">🎁交換禮物季要到了</div>
+<dl><div><dt>花費</dt><dd>NT$333</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>0.90%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1481980507421031" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250622707000545.jpg" alt="howhow155 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">howhow155</div>
+<dl><div><dt>花費</dt><dd>NT$196</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>2.16%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/754931697695032/posts/1164424162855306" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250622720580545.jpg" alt="pipiwuchu 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">幹話曆｜影片</div><div class="ck">pipiwuchu</div>
+<dl><div><dt>花費</dt><dd>NT$190</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>1.24%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/172359782631394/posts/2181983912690741" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250552325410545.jpg" alt="12.12_煦暖曆2027_交換禮物首選_經典款底座款加大C聖誕實拍_倒數3天_標題動畫_v7.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr na">上一個 7 天花費太少，不比較</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">12.12_煦暖曆2027_交換禮物首選_經典款底座款加大C聖誕實拍_倒數3天_標題動畫_v7.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$186</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>1.92%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1475872934698455" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250672086910545.jpg" alt="《2027 手機版煦暖曆》 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">《2027 手機版煦暖曆》</div>
+<dl><div><dt>花費</dt><dd>NT$171</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>1.18%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1485140427105039" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250391615640545.jpg" alt="旅行曆_I_景點小百科_循環.gif 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr na">上一個 7 天花費太少，不比較</div><div class="pd">旅行機票日曆｜影片</div><div class="ck">旅行曆_I_景點小百科_循環.gif</div>
+<dl><div><dt>花費</dt><dd>NT$160</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>0.50%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1465194295766319" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120248886201970545.jpg" alt="4x5 -08 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -100%（上一個 7 天 1.01）</div><div class="pd">—｜圖片／分享</div><div class="ck">4x5 -08</div>
+<dl><div><dt>花費</dt><dd>NT$297</dd></div><div><dt>購買</dt><dd>1</dd></div><div><dt>每次購買成本</dt><dd>NT$297</dd></div><div><dt>點擊率</dt><dd>1.82%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1374089248210158" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250670679120545.jpg" alt="12.22_手機版旅行曆_點開照片飛出來_人在公司魂在國外_v1.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 6.98</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">旅行機票日曆｜影片</div><div class="ck">12.22_手機版旅行曆_點開照片飛出來_人在公司魂在國外_v1.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$143</dd></div><div><dt>購買</dt><dd>1</dd></div><div><dt>每次購買成本</dt><dd>NT$143</dd></div><div><dt>點擊率</dt><dd>0.80%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1484989360453479" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250607348170545.jpg" alt="換文案縮圖 - 複本正在處理「12.16_幹話曆_大C幹話連發_過年預購v7_底部文案三句輪播.mp4」影片 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr na">上一個 7 天花費太少，不比較</div><div class="pd">幹話曆｜影片</div><div class="ck">換文案縮圖 - 複本正在處理「12.16_幹話曆_大C幹話連發_過年預購v7_底部文案三句輪播.mp4」影片</div>
+<dl><div><dt>花費</dt><dd>NT$141</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>2.60%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1480109630941452" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250607397730545.jpg" alt="幹話曆_施志鴻_過年預購v6_鞭炮漫畫格外框_名牌置中.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr na">上一個 7 天花費太少，不比較</div><div class="pd">幹話曆｜影片</div><div class="ck">幹話曆_施志鴻_過年預購v6_鞭炮漫畫格外框_名牌置中.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$135</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>0.57%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1480109587608123" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250572711570545.jpg" alt="12.07_旅行機票日曆_聖誕送禮巫巫_B以為是巧克力_片尾丁丁聖誕桌修掉結尾伸手換縮圖 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr na">上一個 7 天花費太少，不比較</div><div class="pd">旅行機票日曆｜影片</div><div class="ck">12.07_旅行機票日曆_聖誕送禮巫巫_B以為是巧克力_片尾丁丁聖誕桌修掉結尾伸手換縮圖</div>
+<dl><div><dt>花費</dt><dd>NT$130</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>2.41%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1477835347835547" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250599049110545.jpg" alt="26rI3hcL8z9P7mczNWatCLZEIGjPM9oTRUA0m9hWdio.MP4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr na">上一個 7 天花費太少，不比較</div><div class="pd">—｜圖片／分享</div><div class="ck">26rI3hcL8z9P7mczNWatCLZEIGjPM9oTRUA0m9hWdio.MP4</div>
+<dl><div><dt>花費</dt><dd>NT$132</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>1.38%</dd></div></dl>
+<div class="cf">出現在 4 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1479425227676559" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250614656010545.jpg" alt="手帳圖 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr na">上一個 7 天花費太少，不比較</div><div class="pd">煦暖曆／手帳｜圖片／分享</div><div class="ck">手帳圖</div>
+<dl><div><dt>花費</dt><dd>NT$142</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>0.26%</dd></div></dl>
+<div class="cf">出現在 3 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1480504647568617" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250510110010545.jpg" alt="1115手帳_膠卷開箱.mov 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 21.13</span></div>
+<div class="cb"><div class="tr up">▲ 上升 +1943%（上一個 7 天 1.03）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">1115手帳_膠卷開箱.mov</div>
+<dl><div><dt>花費</dt><dd>NT$85</dd></div><div><dt>購買</dt><dd>2</dd></div><div><dt>每次購買成本</dt><dd>NT$42</dd></div><div><dt>點擊率</dt><dd>0.28%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1472779581674457" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120248848841940545.jpg" alt="2027 幹話日曆 1.png 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">幹話曆｜圖片／分享</div><div class="ck">2027 幹話日曆 1.png</div>
+<dl><div><dt>花費</dt><dd>NT$80</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>1.12%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1371762078442875" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250670692170545.jpg" alt="12.16_處女座手機日曆_手機日曆廣告_Widget換頁循環.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">—｜影片</div><div class="ck">12.16_處女座手機日曆_手機日曆廣告_Widget換頁循環.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$71</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>1.59%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1484989403786808" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250608102880545.jpg" alt="手帳_11月素材_第三款.gif 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -100%（上一個 7 天 1.12）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">手帳_11月素材_第三款.gif</div>
+<dl><div><dt>花費</dt><dd>NT$64</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>0.71%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1480120867606995" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120248848841970545.jpg" alt="2027 单日历幹話日曆gif 9-16.gif 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">幹話曆｜影片</div><div class="ck">2027 单日历幹話日曆gif 9-16.gif</div>
+<dl><div><dt>花費</dt><dd>NT$56</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>0.88%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1371762295109520" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250592575550545.jpg" alt="12.16_手機版幹話曆_送同事_換內頁_字動_71折彈跳_v2.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr na">上一個 7 天花費太少，不比較</div><div class="pd">幹話曆｜影片</div><div class="ck">12.16_手機版幹話曆_送同事_換內頁_字動_71折彈跳_v2.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$71</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>0.00%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1479084437710638" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120249877321990545.jpg" alt="1103 71折.gif 1080 ⨯ 1080 幹話曆_實體x 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">幹話曆｜影片</div><div class="ck">1103 71折.gif 1080 ⨯ 1080 幹話曆_實體x</div>
+<dl><div><dt>花費</dt><dd>NT$39</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>4.04%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1433611608924588" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250592675880545.jpg" alt="12.16_手機版幹話曆_給自己_換內頁_字動_71折彈跳_v2.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr flat">▬ 持平 +0%（上一個 7 天 0.00）</div><div class="pd">幹話曆｜影片</div><div class="ck">12.16_手機版幹話曆_給自己_換內頁_字動_71折彈跳_v2.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$61</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>0.47%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1479084301043985" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250495695370545.jpg" alt="12.01_煦暖曆_阿寧開箱_林達陽遺憾_丁丁大C聖誕_v7.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -100%（上一個 7 天 0.74）</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">12.01_煦暖曆_阿寧開箱_林達陽遺憾_丁丁大C聖誕_v7.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$36</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>1.05%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1472286688390413" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250592575570545.jpg" alt="12.16_手機版煦暖曆_送同事_換內頁_字動_71折彈跳_v2.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr na">上一個 7 天花費太少，不比較</div><div class="pd">煦暖曆／手帳｜圖片／分享</div><div class="ck">12.16_手機版煦暖曆_送同事_換內頁_字動_71折彈跳_v2.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$40</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>0.00%</dd></div></dl>
+<div class="cf">出現在 2 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1479084021044013" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr on"><div class="ph"><img src="img/120250647115050545.jpg" alt="11.20_日日法華_霖霖開箱_剪短版檀木金波底bar.mp4 貼文圖片" loading="lazy"><span class="st on">投遞中</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">—｜影片</div><div class="ck">11.20_日日法華_霖霖開箱_剪短版檀木金波底bar.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$28</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>0.00%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1483070287312053" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250704968730545.jpg" alt="Irene_旅行機票日曆v4__旅行曆V3商品.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">旅行機票日曆｜影片</div><div class="ck">Irene_旅行機票日曆v4__旅行曆V3商品.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$28</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>0.68%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1487519320200483" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120248848841920545.jpg" alt="2027 幹話日曆 3.png 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 36.96</span></div>
+<div class="cb"><div class="tr new">🆕 新素材（上一個 7 天沒有花費）</div><div class="pd">幹話曆｜圖片／分享</div><div class="ck">2027 幹話日曆 3.png</div>
+<dl><div><dt>花費</dt><dd>NT$27</dd></div><div><dt>購買</dt><dd>1</dd></div><div><dt>每次購買成本</dt><dd>NT$27</dd></div><div><dt>點擊率</dt><dd>2.94%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1371762141776202" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250605066460545.jpg" alt="手帳_聖誕禮物_v12_弧線框_大C背景_拆緞帶接寫手帳.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr na">上一個 7 天花費太少，不比較</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">手帳_聖誕禮物_v12_弧線框_大C背景_拆緞帶接寫手帳.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$6</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>4.76%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1479910600961355" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120248886201890545.jpg" alt="16.9 1 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr na">上一個 7 天花費太少，不比較</div><div class="pd">—｜圖片／分享</div><div class="ck">16.9 1</div>
+<dl><div><dt>花費</dt><dd>NT$5</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>10.00%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1374089308210152" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120248847624050545.jpg" alt="0826_超早鳥即將結束-煦暖曆3 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr down">▼ 下降 -100%（上一個 7 天 1.88）</div><div class="pd">煦暖曆／手帳｜圖片／分享</div><div class="ck">0826_超早鳥即將結束-煦暖曆3</div>
+<dl><div><dt>花費</dt><dd>NT$4</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>0.00%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1371664318452651" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article>
+<article class="cr off"><div class="ph"><img src="img/120250604942580545.jpg" alt="12.16_手帳_阿寧剪巫巫_旅行手帳_聖誕弧線框_v7.mp4 貼文圖片" loading="lazy"><span class="st off">已暫停</span><span class="r big na">ROAS 0.00</span></div>
+<div class="cb"><div class="tr na">上一個 7 天花費太少，不比較</div><div class="pd">煦暖曆／手帳｜影片</div><div class="ck">12.16_手帳_阿寧剪巫巫_旅行手帳_聖誕弧線框_v7.mp4</div>
+<dl><div><dt>花費</dt><dd>NT$1</dd></div><div><dt>購買</dt><dd>0</dd></div><div><dt>每次購買成本</dt><dd>—</dd></div><div><dt>點擊率</dt><dd>0.00%</dd></div></dl>
+<div class="cf">出現在 1 個廣告 <a href="https://www.facebook.com/104946584515578/posts/1479910610961354" target="_blank" rel="noopener">開貼文 ↗</a></div></div></article></div>
+</section>
+</div>
+<script>
+(()=>{const ROOT="../../",MODE="7d",D="2026-12-24",W="日一二三四五六";
+const j=u=>fetch(ROOT+u,{cache:"no-store"}).then(r=>r.ok?r.json():[]).catch(()=>[]);
+const dt=v=>new Date(v+"T00:00:00"),md=x=>(x.getMonth()+1)+"/"+x.getDate();
+Promise.all([j("days.json"),j("ranges.json")]).then(([days,ranges])=>{
+ const L=MODE=="7d"?ranges:days,path=(m,v)=>ROOT+(m=="7d"?"7d/":"")+v+"/";
+ const lab=v=>{const e=dt(v);if(MODE!="7d")return md(e)+"（"+W[e.getDay()]+"）";const s=new Date(e);s.setDate(e.getDate()-6);return md(s)+"–"+md(e)};
+ const s=document.getElementById("day");const g={};L.forEach(v=>{const k=v.slice(0,7);(g[k]=g[k]||[]).push(v)});
+ s.innerHTML=Object.keys(g).map(k=>'<optgroup label="'+k.slice(0,4)+" 年 "+(+k.slice(5))+' 月">'+g[k].map(v=>'<option value="'+v+'"'+(v==D?" selected":"")+">"+lab(v)+"</option>").join("")+"</optgroup>").join("");
+ s.onchange=()=>{location.href=path(MODE,s.value)};
+ const set=(id,v)=>{if(!v)return;const a=document.getElementById(id);a.href=path(MODE,v);a.removeAttribute("aria-disabled");a.title=lab(v)};
+ const i=L.indexOf(D);if(i>=0){set("prev",L[i+1]);set("next",L[i-1])}
+ const md_=document.getElementById("m-day"),m7=document.getElementById("m-7d");
+ (MODE=="7d"?m7:md_).classList.add("on");(MODE=="7d"?m7:md_).setAttribute("aria-current","page");
+ if(days.length)md_.href=path("day",days.includes(D)?D:days[0]);
+ if(ranges.length)m7.href=path("7d",ranges.includes(D)?D:ranges[0]);else m7.style.display="none";
+})})();
+</script>
+</body>
+</html>
